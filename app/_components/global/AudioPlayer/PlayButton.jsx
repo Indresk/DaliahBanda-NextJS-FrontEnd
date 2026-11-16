@@ -11,7 +11,7 @@ export default function PlayButton({ track, queue, children }) {
 			onClick={() => playTrack(track, queue)}
 			className='demo-button'
 			type='button'>
-			{children ?? <BigPlayButton className='w-full text-primary' />}
+			{children ?? <BigPlayButton className='w-full text-primary-light' />}
 		</button>
 	);
 }

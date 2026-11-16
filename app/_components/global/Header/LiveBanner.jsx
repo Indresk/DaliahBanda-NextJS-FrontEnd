@@ -5,7 +5,7 @@ export default function LiveBanner() {
 		<section
 			role='region'
 			aria-label='Transmisión en vivo activa'
-			className='live-banner bg-pink-800 px-4 sm:px-6 lg:px-8 z-50'>
+			className='live-banner bg-primary px-4 sm:px-6 lg:px-8 z-50'>
 			<div className='live-banner-content flex gap-2 justify-around flex-wrap p-2 mx-auto max-w-7xl'>
 				<div className='flex gap-4 items-center grow'>
 					<strong

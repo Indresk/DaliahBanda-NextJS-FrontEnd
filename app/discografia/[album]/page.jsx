@@ -10,6 +10,7 @@ import BackLink from '../_components/BackLink';
 import RelatedWorks from '../_components/RelatedWorks';
 import StreamingLinks from '../_components/StreamingLinks';
 import TrackList from '../_components/TrackList';
+import Heading from '@/frontend/components/ui/Heading';
 
 export async function generateMetadata({ params }) {
 	const { album: slug } = await params;
@@ -32,9 +33,9 @@ export default async function AlbumPage({ params }) {
 			<JsonLd data={buildBreadcrumbSchema(albumsCrumbs(album))} />
 			<div className='flex flex-col gap-4'>
 				<div className='flex justify-between items-center gap-4 border-b border-white pb-2'>
-					<h1 className='text-2xl font-semibold md:text-3xl'>
+					<Heading as='h1' size='title' className='md:text-3xl'>
 						Escucha el álbum aquí y donde prefieras
-					</h1>
+					</Heading>
 					<BackLink href='/discografia' />
 				</div>
 				<StreamingLinks links={album.links} />

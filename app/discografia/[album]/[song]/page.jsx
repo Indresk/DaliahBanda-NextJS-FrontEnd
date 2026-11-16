@@ -12,6 +12,7 @@ import BackLink from '../../_components/BackLink';
 import RelatedWorks from '../../_components/RelatedWorks';
 import SongResources from '../../_components/SongResources';
 import StreamingLinks from '../../_components/StreamingLinks';
+import Heading from '@/frontend/components/ui/Heading';
 
 export async function generateMetadata({ params }) {
 	const { album, song: songSlug } = await params;
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }) {
 
 const Section = ({ title, children }) => (
 	<section className='flex flex-col gap-2'>
-		<h2 className='font-bold'>{title}</h2>
+		<Heading size='small'>{title}</Heading>
 		{children}
 	</section>
 );
@@ -43,9 +44,9 @@ export default async function SongPage({ params }) {
 			<JsonLd data={buildBreadcrumbSchema(albumsCrumbs(song.album, song))} />
 			<header className='flex flex-col gap-4'>
 				<div className='flex items-start justify-between gap-4'>
-					<h1 className='font-headline text-4xl font-semibold tracking-tight md:text-5xl'>
+					<Heading as='h1' className='text-4xl md:text-5xl'>
 						#{song.trackNumber} {song.title}
-					</h1>
+					</Heading>
 					<BackLink href={`/discografia/${albumSlug}`} />
 				</div>
 				<div className='flex items-start gap-4'>

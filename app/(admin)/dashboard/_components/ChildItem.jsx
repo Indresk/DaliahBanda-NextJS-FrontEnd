@@ -23,7 +23,7 @@ export default function ChildItem({ id, label, summary, editForm, onDelete }) {
 					<button type='button' onClick={() => setEditing((value) => !value)} className='cursor-pointer underline'>
 						{editing ? 'Cerrar' : 'Editar'}
 					</button>
-					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-red-400 underline disabled:opacity-50'>
+					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-danger underline disabled:opacity-50'>
 						Eliminar
 					</button>
 				</span>

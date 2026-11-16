@@ -59,12 +59,12 @@ export default async function LiveView() {
 							src='https://player.kick.com/daliahbanda'
 							allowFullScreen></iframe>
 					) : (
-						<div className='aspect-video bg-gray-500 flex justify-center items-center w-full gap-4 flex-wrap p-4'>
+						<div className='aspect-video bg-lightgray flex justify-center items-center w-full gap-4 flex-wrap p-4'>
 							<p>
 								No estamos en live ahora mismo, puedes seguir el canal oficial
 								en{' '}
 								<a
-									className='underline text-pink-800'
+									className='underline text-primary-light'
 									href='https://kick.com/daliahbanda'
 									target='_blank'
 									rel='noopener noreferrer'>
@@ -141,14 +141,14 @@ export default async function LiveView() {
 					Conoce más sobre Daliah banda en la{' '}
 					<Link
 						href={'/'}
-						className='underline text-pink-800'
+						className='underline text-primary-light'
 						title='Página principal de Daliah Banda'>
 						página principal
 					</Link>{' '}
 					o explora nuestra sección de{' '}
 					<Link
 						href={'/discografia'}
-						className='underline text-pink-800'
+						className='underline text-primary-light'
 						title='Música de Daliah Banda'>
 						música y lanzamientos
 					</Link>

@@ -33,13 +33,13 @@ export default function EmailUpdatesForm() {
 			action={handleEmailUpdates}>
 			<label
 				htmlFor='emailUpdates'
-				className='inline-block font-headline text-primary font-bold uppercase tracking-widest mb-2'>
+				className='inline-block font-headline text-primary-light font-bold uppercase tracking-widest mb-2'>
 				Mantente al tanto
 			</label>
 			<div className='flex relative'>
 				<input
 					id='emailUpdates'
-					className='bg-darkgray border-0 text-white font-headline text-sm px-4 py-3 w-full md:w-64 disabled:bg-gray-500'
+					className='bg-darkgray border-0 text-white font-headline text-sm px-4 py-3 w-full md:w-64 disabled:bg-lightgray'
 					placeholder='TÚ CORREO'
 					type='email'
 					name='emailUpdates'
@@ -55,7 +55,7 @@ export default function EmailUpdatesForm() {
 				</SubmitButton>
 				<span
 					ref={messageBoxRef}
-					className='absolute left-0 bottom-[-20] text-[10px] text-primary whitespace-nowrap'></span>
+					className='absolute left-0 bottom-[-20] text-[10px] text-primary-light whitespace-nowrap'></span>
 			</div>
 		</form>
 	);

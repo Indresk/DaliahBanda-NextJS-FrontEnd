@@ -1,14 +1,9 @@
-'use client';
+import Button from '@/frontend/components/buttons/GeneralButton';
+import CopyLinkButton from '@/frontend/components/buttons/CopyLinkButton';
+import Heading from '@/frontend/components/ui/Heading';
 
-import { useState } from 'react';
-import MSOIcon from '@/frontend/assets/icons/MSOIcon';
-
-const buttonClass =
-	'flex cursor-pointer items-center gap-2 border border-lightgray px-3 py-2 font-headline text-xs uppercase tracking-tight transition-colors hover:border-primary hover:bg-primary';
-
+// Panel para compartir el artículo en redes sociales, más copiar el enlace
 export default function ShareButtons({ url, title }) {
-	const [feedback, setFeedback] = useState('');
-
 	const encodedUrl = encodeURIComponent(url);
 	const encodedTitle = encodeURIComponent(title);
 	const networks = [
@@ -30,51 +25,29 @@ export default function ShareButtons({ url, title }) {
 		},
 	];
 
-	function notify(message) {
-		setFeedback(message);
-		setTimeout(() => setFeedback(''), 3000);
-	}
-
-	async function copyLink(message) {
-		try {
-			await navigator.clipboard.writeText(url);
-			notify(message);
-		} catch {
-			notify('No se pudo copiar el enlace');
-		}
-	}
-
 	return (
 		<section aria-label='Compartir el artículo' className='flex flex-col gap-3'>
-			<h2 className='font-headline text-sm font-bold uppercase tracking-tighter'>
+			<Heading size='small' className='text-sm'>
 				Compartir
-			</h2>
-			<ul className='flex flex-wrap gap-2'>
+			</Heading>
+			<ul className='flex flex-wrap items-center gap-2'>
 				{networks.map((network) => (
 					<li key={network.name}>
-						<a
+						<Button
 							href={network.href}
 							target='_blank'
 							rel='noopener noreferrer'
 							aria-label={`Compartir en ${network.name}`}
-							className={buttonClass}>
+							variant='outline'
+							size='xs'>
 							{network.name}
-						</a>
+						</Button>
 					</li>
 				))}
 				<li>
-					<button
-						type='button'
-						onClick={() => copyLink('Enlace copiado')}
-						className={buttonClass}>
-						<MSOIcon className='text-base'>content_copy</MSOIcon>
-						Copiar enlace
-					</button>
+					<CopyLinkButton url={url} />
 				</li>
 			</ul>
-			<p role='status' className='min-h-5 text-sm text-primary-light'>
-				{feedback}
-			</p>
 		</section>
 	);
 }

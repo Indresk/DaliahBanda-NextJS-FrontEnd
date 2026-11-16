@@ -5,6 +5,8 @@ import { toRelatedItems } from '../../discografia/_lib/relatedItems';
 import YmalItem from '../../discografia/_components/YmalItem';
 import BigPlayButton from '@/frontend/assets/svg/BigPlayButton';
 import Image from '@/frontend/components/ui/FadeImage';
+import Heading from '@/frontend/components/ui/Heading';
+import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import { useRouter } from 'next/navigation';
 import { ALBUM_TYPE_LABELS, STREAMING_PLATFORMS } from '@/shared/constants';
 import { formatDateOnly } from '@/shared/utils/format';
@@ -30,7 +32,7 @@ export default function RecommendedSong({ song, related }) {
 	return (
 		<section className='play-music-container bg-darkgray'>
 			{/* <Link to='/discografia'> */}
-			<Button onClick={handleRecommend} fullWidth size='lg' rigthArrow>
+			<Button onClick={handleRecommend} fullWidth size='lg' rightArrow>
 				<h2>Nuestra música</h2>
 			</Button>
 			{/* </Link> */}
@@ -39,15 +41,15 @@ export default function RecommendedSong({ song, related }) {
 					<div className='description-section flex items-center gap-4'>
 						<BigPlayButton
 							onClick={handleRecommend}
-							className='text-primary w-full hidden md:flex basis-20 shrink-0 cursor-pointer hover:scale-120 transition-transform'
+							className='text-primary-light w-full hidden md:flex basis-20 shrink-0 cursor-pointer hover:scale-120 transition-transform'
 						/>
 						<div className='basis-full md:basis-[80%] '>
-							<small className='tracking-tighter font-headline uppercase text-[12px] text-primary'>
+							<Eyebrow onSurface>
 								{`${ALBUM_TYPE_LABELS[album.type]} - ${songReleaseDate(song, album).slice(0, 4)}`}
-							</small>
-							<h3 className='song-title tracking-tighter font-headline uppercase font-bold text-2xl'>
+							</Eyebrow>
+							<Heading as='h3' size='title' className='song-title'>
 								{song.title}
-							</h3>
+							</Heading>
 
 							<p className='song-description'> {song.shortDescription}</p>
 						</div>
@@ -65,9 +67,9 @@ export default function RecommendedSong({ song, related }) {
 						<>
 							<hr className='text-lightgray' />
 							<div className='flex justify-around items-center flex-wrap md:flex-nowrap w-full'>
-								<h3 className='tracking-tighter font-headline uppercase font-bold text-2xl hidden md:block'>
+								<Heading as='h3' size='title' className='hidden md:block'>
 									Podría interesarte
-								</h3>
+								</Heading>
 								{relatedItems.map(({ key, ...item }) => (
 									<YmalItem key={key} item={item} />
 								))}
@@ -87,7 +89,7 @@ export default function RecommendedSong({ song, related }) {
 					<div className='w-full absolute bottom-4 left-4'>
 						<BigPlayButton
 							onClick={handleRecommend}
-							className='text-primary w-[20%] md:hidden cursor-pointer hover:scale-120 transition-transform'
+							className='text-primary-light w-[20%] md:hidden cursor-pointer hover:scale-120 transition-transform'
 						/>
 					</div>
 				</div>

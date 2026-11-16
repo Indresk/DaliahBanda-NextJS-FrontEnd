@@ -50,7 +50,7 @@ export default async function GalleryAdminPage({ searchParams }) {
 
 			<Card>
 				{errorMessage ? (
-					<p role='alert' className='text-sm text-red-400'>{errorMessage}</p>
+					<p role='alert' className='text-sm text-danger'>{errorMessage}</p>
 				) : items.length === 0 ? (
 					<p className='text-sm text-lightgray'>No hay imágenes con esos filtros.</p>
 				) : (

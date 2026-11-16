@@ -1,6 +1,6 @@
 'use client';
 
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Field, { controlClass } from '@/frontend/components/ui/Field';
 import FeedbackMessage from '@/frontend/components/ui/FeedbackMessage';
 import Button from '@/frontend/components/buttons/GeneralButton';
@@ -109,7 +109,7 @@ export default function MemberLinksManager({ memberId, links }) {
 						onDelete={deleteMemberLink}
 						summary={
 							<>
-								<Badge tone='neutral'>{KIND_LABELS[link.kind]}</Badge>
+								<Tag tone='neutral'>{KIND_LABELS[link.kind]}</Tag>
 								<strong>{link.label}</strong>
 								<span className='truncate text-xs text-lightgray'>
 									{link.url}

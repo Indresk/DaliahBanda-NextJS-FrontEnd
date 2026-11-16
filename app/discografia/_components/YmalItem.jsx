@@ -1,23 +1,18 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
+import Heading from '@/frontend/components/ui/Heading';
+import Eyebrow from '@/frontend/components/ui/Eyebrow';
+import { useCopyLink } from '@/frontend/hooks/useCopyLink';
 import SongOptions from '@/frontend/components/buttons/SongOptions';
 import PlayButton from '../../_components/global/AudioPlayer/PlayButton';
 
 // Obra relacionada ("Otros de nuestros trabajos"):
 //  item  { kind: 'album' | 'song', title, href, track? }
-// "Escuchar" reproduce la canción si tiene audio; si no, lleva a su página.
+// "Escuchar" reproduce la canción si tiene audio; si no, lleva a su página. "Copiar enlace" copia la
+// dirección de la obra. Va siempre sobre una superficie darkgray.
 export default function YmalItem({ item }) {
-	const [copied, setCopied] = useState(false);
-
-	async function handleCopy() {
-		await navigator.clipboard.writeText(
-			`${window.location.origin}${item.href}`,
-		);
-		setCopied(true);
-		setTimeout(() => setCopied(false), 2000);
-	}
+	const { copied, copy } = useCopyLink();
 
 	return (
 		<article className='flex flex-col border-lightgray border-b m-2 pb-2 gap-2 w-fit'>
@@ -91,14 +86,12 @@ export default function YmalItem({ item }) {
 					)}
 				</svg>
 				<div className='flex flex-col'>
-					<small className='tracking-tighter font-headline uppercase text-[12px] text-primary-light'>
-						{item.kind === 'album' ? 'Álbum' : 'Canción'}
-					</small>
-					<h4 className='tracking-tighter font-headline uppercase text-1xl font-bold'>
+					<Eyebrow onSurface>{item.kind === 'album' ? 'Álbum' : 'Canción'}</Eyebrow>
+					<Heading as='h4' size='small'>
 						<Link href={item.href} className='hover:underline'>
 							{item.title}
 						</Link>
-					</h4>
+					</Heading>
 				</div>
 			</div>
 			<div className='flex justify-center'>
@@ -111,9 +104,9 @@ export default function YmalItem({ item }) {
 						<SongOptions />
 					</Link>
 				)}
-				<SongOptions onClick={handleCopy} lastChild variant='link' />
+				<SongOptions onClick={() => copy(item.href)} lastChild variant='link' />
 				{copied && (
-					<span role='status' className='ml-2 text-xs text-primary-light'>
+					<span role='status' className='ml-2 text-xs text-primary-ultra-light'>
 						Enlace copiado
 					</span>
 				)}

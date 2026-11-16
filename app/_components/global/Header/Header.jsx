@@ -33,7 +33,7 @@ export default async function Header() {
 								<NavLink
 									href={item.link}
 									className='w-full inline-block tracking-tighter font-headline transition-colors duration-300'
-									activeClassName='text-pink-500 border-b-2'>
+									activeClassName='text-primary-ultra-light border-b-2'>
 									{item.title}
 								</NavLink>
 							</li>
@@ -44,9 +44,9 @@ export default async function Header() {
 						{/* SMALL */}
 						<MobileMenu />
 
-						<NavLink href='/sobre-nosotros/comunidad' className='hidden md:flex'>
-							<Button size='sm'>Nuestra comunidad</Button>
-						</NavLink>
+						<Button href='/sobre-nosotros/comunidad' size='sm' className='hidden md:flex'>
+							Nuestra comunidad
+						</Button>
 					</div>
 				</nav>
 			</section>

@@ -1,6 +1,6 @@
 const STATUS_STYLES = {
-	ok: 'text-emerald-400',
-	error: 'text-red-400',
+	ok: 'text-success',
+	error: 'text-danger',
 	uploading: 'text-lightgray',
 };
 

@@ -9,6 +9,7 @@ import { articlesCrumbs } from '../_lib/breadcrumbs';
 import ArticleCard from './ArticleCard';
 import Pagination from './Pagination';
 import TagList from './TagList';
+import Heading, { Highlight } from '@/frontend/components/ui/Heading';
 
 // Listado paginado de artículos: landing /manifiestos, sus páginas numeradas y las páginas de etiqueta.
 // Responde 404 si la página o la etiqueta no existen (getArticlesPage devuelve null).
@@ -27,15 +28,15 @@ export default async function ArticlesListing({ page, tagSlug = null }) {
 
 			<header className='flex flex-col gap-4'>
 				{tag && <BreadcrumbTrail items={crumbs} />}
-				<h1 className='font-headline text-4xl font-bold uppercase tracking-tighter md:text-6xl'>
+				<Heading as='h1' size='display'>
 					{tag ? (
 						<>
-							Sobre <span className='text-primary-light'>{tag.name}</span>
+							Sobre <Highlight>{tag.name}</Highlight>
 						</>
 					) : (
-						<span className='text-primary-light'>Manifiestos</span>
+						<Highlight>Manifiestos</Highlight>
 					)}
-				</h1>
+				</Heading>
 				<p className='max-w-2xl text-lightgray'>
 					{tag
 						? `Artículos de Daliah Banda sobre ${tag.name}.`

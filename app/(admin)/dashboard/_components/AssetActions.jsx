@@ -1,22 +1,17 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { useCopyLink } from '@/frontend/hooks/useCopyLink';
 import { deleteAsset } from '@/back/actions/assets.actions';
 import MSOIcon from '@/frontend/assets/icons/MSOIcon';
 
 export default function AssetActions({ assetKey, url, name }) {
-	const [copied, setCopied] = useState(false);
+	const { copied, copy } = useCopyLink();
 	const [error, setError] = useState(null);
 	const [pending, startTransition] = useTransition();
 
 	async function handleCopy() {
-		try {
-			await navigator.clipboard.writeText(url);
-			setCopied(true);
-			setTimeout(() => setCopied(false), 2000);
-		} catch {
-			setError('No se pudo copiar la URL.');
-		}
+		if (!(await copy(url))) setError('No se pudo copiar la URL.');
 	}
 
 	function handleDelete() {
@@ -43,12 +38,12 @@ export default function AssetActions({ assetKey, url, name }) {
 					onClick={handleDelete}
 					disabled={pending}
 					aria-label={`Eliminar ${name}`}
-					className='ml-auto flex cursor-pointer items-center text-lightgray transition-colors hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50'>
+					className='ml-auto flex cursor-pointer items-center text-lightgray transition-colors hover:text-danger disabled:cursor-not-allowed disabled:opacity-50'>
 					<MSOIcon className='text-base'>delete</MSOIcon>
 				</button>
 			</div>
 			{error && (
-				<p role='status' className='text-xs text-red-400'>
+				<p role='status' className='text-xs text-danger'>
 					{error}
 				</p>
 			)}

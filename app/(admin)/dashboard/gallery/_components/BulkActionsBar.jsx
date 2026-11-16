@@ -44,13 +44,13 @@ export default function BulkActionsBar({ ids, events, people, run, pending }) {
 		<div className='sticky top-0 z-10 mb-4 flex flex-col gap-3 border border-primary bg-black p-4'>
 			<div className='flex flex-wrap items-center gap-3'>
 				<strong className='font-headline text-sm uppercase'>{ids.length} seleccionadas</strong>
-				<button type='button' disabled={pending} onClick={() => change({ active: true })} className={`${buttonClass} bg-emerald-900`}>
+				<button type='button' disabled={pending} onClick={() => change({ active: true })} className={`${buttonClass} bg-success-surface`}>
 					Activar
 				</button>
-				<button type='button' disabled={pending} onClick={() => change({ active: false })} className={`${buttonClass} bg-zinc-700`}>
+				<button type='button' disabled={pending} onClick={() => change({ active: false })} className={`${buttonClass} bg-neutral-surface`}>
 					Desactivar
 				</button>
-				<button type='button' disabled={pending} onClick={handleDelete} className={`${buttonClass} bg-red-900`}>
+				<button type='button' disabled={pending} onClick={handleDelete} className={`${buttonClass} bg-danger-surface`}>
 					Eliminar
 				</button>
 				<label className='flex items-center gap-2 text-xs text-lightgray'>

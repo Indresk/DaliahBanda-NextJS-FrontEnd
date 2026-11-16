@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from '@/frontend/components/ui/FadeImage';
 import { articlePath } from '@/shared/utils/articles';
 import { formatDateOnly } from '@/shared/utils/format';
+import Heading from '@/frontend/components/ui/Heading';
 
 // Columna derecha: artículos recomendados (aleatorios entre los publicados, fijos entre regeneraciones)
 export default function RelatedArticles({ articles }) {
@@ -9,9 +10,9 @@ export default function RelatedArticles({ articles }) {
 
 	return (
 		<aside aria-labelledby='related-title' className='flex flex-col gap-4 bg-darkgray p-6'>
-			<h2 id='related-title' className='font-headline text-lg font-bold uppercase tracking-tighter'>
+			<Heading id='related-title' size='small'>
 				Te puede interesar
-			</h2>
+			</Heading>
 			<ul className='flex flex-col gap-5'>
 				{articles.map((article) => (
 					<li key={article.id}>

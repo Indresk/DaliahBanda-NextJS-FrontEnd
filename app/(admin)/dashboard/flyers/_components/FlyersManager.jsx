@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import Image from 'next/image';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import Field, { controlClass } from '@/frontend/components/ui/Field';
 import FeedbackMessage from '@/frontend/components/ui/FeedbackMessage';
@@ -57,13 +57,13 @@ function FlyerRow({ flyer }) {
 					<Image src={flyer.url} alt={flyer.alt} fill unoptimized sizes='64px' className='object-cover' />
 				</div>
 				<span className='min-w-0 flex-1 truncate text-sm'>{flyer.alt}</span>
-				<Badge tone={flyer.active ? 'ok' : 'neutral'}>{flyer.active ? 'Activo' : 'Oculto'}</Badge>
+				<Tag tone={flyer.active ? 'success' : 'neutral'}>{flyer.active ? 'Activo' : 'Oculto'}</Tag>
 				<span className='text-xs text-lightgray'>Orden {flyer.displayOrder}</span>
 				<span className='flex gap-4 text-xs'>
 					<button type='button' onClick={() => setEditing((value) => !value)} className='cursor-pointer underline'>
 						{editing ? 'Cerrar' : 'Editar'}
 					</button>
-					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-red-400 underline disabled:opacity-50'>
+					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-danger underline disabled:opacity-50'>
 						Eliminar
 					</button>
 				</span>

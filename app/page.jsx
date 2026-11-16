@@ -1,10 +1,11 @@
-import Link from 'next/link';
-import LiveCard from './_components/index/LiveCard';
 import Button from '@/frontend/components/buttons/GeneralButton';
 import Integrantes from './_components/index/Integrantes';
 import RecommendedSong from './_components/index/RecommendedSong';
 import FlyersCarousel from './_components/index/FlyersCarousel';
-import Hero from './_components/index/Hero';
+import Hero from '@/frontend/components/sections/Hero';
+import FeatureCard from '@/frontend/components/sections/FeatureCard';
+import DiagonalBand from '@/frontend/components/sections/DiagonalBand';
+import Heading, { Highlight } from '@/frontend/components/ui/Heading';
 import Image from '@/frontend/components/ui/FadeImage';
 import DaliahLogo from '@/frontend/assets/svg/DaliahLogo';
 import JsonLd from '@/frontend/seo/JsonLd';
@@ -37,7 +38,20 @@ export default async function Home() {
 	return (
 		<>
 			<JsonLd data={buildMusicGroupSchema({ members, albums, songs })} />
-			<Hero />
+			<Hero
+				image={{
+					src: 'https://assets.daliahbanda.com/images/hero/hero-home-lg-2700-1080-v1.webp',
+					width: 2700,
+					height: 1080,
+				}}
+				mobileImage={{
+					src: 'https://assets.daliahbanda.com/images/hero/hero-home-sm-1280-960-v2.webp',
+					width: 1280,
+					height: 960,
+				}}
+				alt='Daliah Banda tocando en vivo en escenario de rock alternativo en Bogotá'
+				title='Daliah Banda - Metalcore y Pop Emo Punk desde Bogotá'
+			/>
 			<div className='flex flex-row'>
 				<div className='flex items-end basis-[20%] pl-8 pt-14 md:pl-14 shrink-0'>
 					<Image
@@ -50,9 +64,7 @@ export default async function Home() {
 					/>
 				</div>
 				<section className='p-8 pt-14 pb-0 md:p-14 md:pb-0 flex-1 flex flex-col gap-6 justify-center '>
-					<h2 className='tracking-tighter font-headline uppercase font-bold text-3xl md:text-5xl'>
-						¿Quiénes somos?
-					</h2>
+					<Heading>¿Quiénes somos?</Heading>
 					<p>
 						Somos una agrupación musical <strong>colombiana</strong> con más de
 						ocho años de trayectoria en la escena alternativa. Nuestra propuesta
@@ -67,23 +79,23 @@ export default async function Home() {
 					</p>
 				</section>
 
-				<LiveCard
-					className='hidden md:flex md:basis-[45%]'
-					aria-labelledby='live-card'
-				/>
+				<LiveFeatureCard className='hidden md:flex md:basis-[45%]' />
 			</div>
 
 			<div className='relative'>
 				<section className='flex justify-end pt-15 md:pt-20 lg:pt-30 xl:pt-50 pb-14 px-8 md:pr-34'>
 					<div className='md:basis-[50%] flex flex-col gap-4'>
-						<h2 className='tracking-tighter font-headline uppercase font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl'>
+						<Heading className='text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl'>
 							¿Quieres vernos en el escenario?
-						</h2>
-						<Link href='/galeria'>
-							<Button variant='textLink' size='noPadding' rigthArrow>
-								Visita nuestra galeria de fotos
-							</Button>
-						</Link>
+						</Heading>
+						<Button
+							href='/galeria'
+							variant='textLink'
+							size='noPadding'
+							rightArrow
+							className='self-start'>
+							Visita nuestra galeria de fotos
+						</Button>
 					</div>
 				</section>
 				<div className='w-full absolute bottom-0 left-0 z-[-2] aspect-4/3 md:aspect-5/2 mask-[linear-gradient(to_top,black,transparent)]'>
@@ -97,20 +109,16 @@ export default async function Home() {
 				</div>
 			</div>
 			{/* Tarjeta de live - se movio completamente de lugar solo para mobile */}
-			<LiveCard className='md:hidden' aria-hidden='true' />
+			<LiveFeatureCard className='md:hidden' aria-hidden='true' />
 
 			<div className=''>
 				<section className='flex flex-col md:flex-row px-8 py-14 gap-8 md:p-14 md:gap-14'>
 					<div className='flex flex-col gap-4 md:gap-14 text-base md:text-lg basis-[50%] self-center'>
-						<div>
-							<h2 className='tracking-tighter font-headline uppercase font-bold text-5xl'>
-								Estilo musical e{' '}
-								<span className='text-primary-light'>influencias</span>
-							</h2>
-							<h3 className='tracking-tighter font-headline uppercase text-sm text-lightgray'>
-								Metalcore, Pop Emo Punk y Rock Alternativo
-							</h3>
-						</div>
+						<Heading
+							className='text-5xl md:text-5xl'
+							subtitle='Metalcore, Pop Emo Punk y Rock Alternativo'>
+							Estilo musical e <Highlight>influencias</Highlight>
+						</Heading>
 						<p>
 							Nuestro sonido como Daliah se mueve entre el metalcore moderno, el
 							<strong> pop emo punk</strong> y el rock alternativo, con
@@ -159,23 +167,16 @@ export default async function Home() {
 					</div>
 				</section>
 
-				<section className='relative'>
-					<div className='bg-[#d8d8d8] p-4 px-14 md:p-18 -rotate-12 flex justify-around items-center scale-120 z-[-1] w-full absolute top-0 left-[0%]'>
-						<div>
-							<h2 className='tracking-tighter font-headline uppercase font-bold text-2xl md:text-5xl text-black'>
-								<span className='text-primary'>Integrantes</span> de la banda
-							</h2>
-							<h3 className='tracking-tighter font-headline uppercase text-sm text-lightgray'>
-								Formación actual
-							</h3>
-						</div>
-						<div className='basis-30 rotate-12'>
-							<DaliahLogo invert={false} />
-						</div>
-					</div>
-					<div className='py-15 md:py-23'></div>
+				<DiagonalBand
+					title={
+						<>
+							<Highlight onLight>Integrantes</Highlight> de la banda
+						</>
+					}
+					subtitle='Formación actual'
+					aside={<DaliahLogo invert={false} />}>
 					<Integrantes members={members} />
-				</section>
+				</DiagonalBand>
 			</div>
 			{featuredSong && (
 				<div className='px-8 pb-14 md:px-14'>
@@ -185,5 +186,33 @@ export default async function Home() {
 
 			{flyers.length > 0 && <FlyersCarousel flyers={flyers} />}
 		</>
+	);
+}
+
+// Tarjeta del streaming en vivo: en escritorio va junto a "¿Quiénes somos?" y en móvil más abajo
+function LiveFeatureCard(props) {
+	return (
+		<FeatureCard
+			image={{
+				src: 'https://assets.daliahbanda.com/images/live/unal/show-randb3/unal-portada2-v1.jpg',
+				width: 1440,
+				height: 1440,
+				alt: 'Daliah Banda transmitiendo ensayo en vivo de metalcore desde Bogotá',
+			}}
+			title='Daliah Banda: En vivo'
+			action={{ label: 'Ver ensayo en vivo', href: '/en-vivo', title: 'Ver a Daliah Banda en vivo' }}
+			{...props}>
+			{'Accede a nuestro streaming oficial vía '}
+			<a
+				className='underline'
+				href='https://kick.com/daliahbanda'
+				target='_blank'
+				rel='noopener noreferrer'>
+				Kick
+			</a>
+			{
+				' y conoce nuestro proceso creativo, los arreglos en tiempo real y la energía de la banda durante nuestras sesiones de ensayo.'
+			}
+		</FeatureCard>
 	);
 }

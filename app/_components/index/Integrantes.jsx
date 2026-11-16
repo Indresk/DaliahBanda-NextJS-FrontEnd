@@ -1,6 +1,7 @@
 'use client';
 
 import Image from '@/frontend/components/ui/FadeImage';
+import Heading from '@/frontend/components/ui/Heading';
 import { useEffect, useRef, useState } from 'react';
 import { memberImageAlt as memberAlt } from '@/shared/utils/members';
 
@@ -50,12 +51,9 @@ export default function Integrantes({ members }) {
 						inert={current !== index}
 						className={`[grid-area:1/1] flex flex-col md:flex-row gap-4 md:gap-8 transition-opacity duration-0 motion-reduce:transition-none ${current === index ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
 						<div className='flex flex-col basis-[40%] justify-center md:pt-30 order-2 md:order-1'>
-							<h4 className='tracking-tighter font-headline uppercase font-bold text-2xl'>
+							<Heading as='h3' size='title' subtitle={member.instrument}>
 								{member.name}
-							</h4>
-							<h5 className='tracking-tighter font-headline uppercase text-sm text-lightgray'>
-								{member.instrument}
-							</h5>
+							</Heading>
 							<p className='text-sm md:text-base'>{member.shortBio}</p>
 						</div>
 						<div className='basis-[60%] order-1 md:order-2 relative'>

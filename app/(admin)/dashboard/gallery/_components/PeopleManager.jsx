@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import Field, { controlClass } from '@/frontend/components/ui/Field';
 import FeedbackMessage from '@/frontend/components/ui/FeedbackMessage';
@@ -66,14 +66,14 @@ function PersonRow({ person, members }) {
 		<li className='border-t border-black py-3'>
 			<div className='flex flex-wrap items-center gap-3'>
 				<strong>{person.name}</strong>
-				<Badge tone={person.isMember ? 'ok' : 'neutral'}>{person.isMember ? 'Integrante actual' : 'Anterior / invitado'}</Badge>
-				{person.memberId && <Badge tone='warn'>Vinculado a miembro</Badge>}
+				<Tag tone={person.isMember ? 'success' : 'neutral'}>{person.isMember ? 'Integrante actual' : 'Anterior / invitado'}</Tag>
+				{person.memberId && <Tag tone='warning'>Vinculado a miembro</Tag>}
 				<span className='text-xs text-lightgray'>/{person.slug}</span>
 				<span className='ml-auto flex gap-4 text-xs'>
 					<button type='button' onClick={() => setEditing((value) => !value)} className='cursor-pointer underline'>
 						{editing ? 'Cerrar' : 'Editar'}
 					</button>
-					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-red-400 underline disabled:opacity-50'>
+					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-danger underline disabled:opacity-50'>
 						Eliminar
 					</button>
 				</span>

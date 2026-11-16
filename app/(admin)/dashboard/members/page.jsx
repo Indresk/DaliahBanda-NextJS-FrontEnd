@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requirePageRole } from '@/back/utils/sessionGuard';
 import MembersService from '@/back/services/members.service';
 import { USER_ROLES } from '@/shared/constants';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import PageTitle from '@/frontend/components/ui/PageTitle';
 
@@ -42,9 +42,9 @@ export default async function MembersPage() {
 							<span className='text-sm text-lightgray'>
 								{member.instrument}
 							</span>
-							<Badge tone={member.active ? 'ok' : 'neutral'}>
+							<Tag tone={member.active ? 'success' : 'neutral'}>
 								{member.active ? 'Publicado' : 'Oculto'}
-							</Badge>
+							</Tag>
 							<span className='text-xs text-lightgray'>
 								/{member.slug} · Orden {member.displayOrder}
 							</span>

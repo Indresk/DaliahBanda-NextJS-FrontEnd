@@ -52,7 +52,7 @@ export default async function AssetsPage({ searchParams }) {
 			<div className='flex flex-col gap-6'>
 				{errorMessage ? (
 					<Card>
-						<p role='alert' className='text-sm text-red-400'>
+						<p role='alert' className='text-sm text-danger'>
 							{errorMessage}
 						</p>
 					</Card>

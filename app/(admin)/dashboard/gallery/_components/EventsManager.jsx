@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import Link from 'next/link';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import Field, { controlClass } from '@/frontend/components/ui/Field';
 import FeedbackMessage from '@/frontend/components/ui/FeedbackMessage';
@@ -71,7 +71,7 @@ function EventRow({ event }) {
 		<li className='border-t border-black py-4'>
 			<div className='flex flex-wrap items-center gap-3'>
 				<strong className='font-headline uppercase'>{event.title}</strong>
-				{event.isFeatured && <Badge tone='live'>Destacado</Badge>}
+				{event.isFeatured && <Tag tone='live'>Destacado</Tag>}
 				<span className='text-xs text-lightgray'>/{event.slug} · {formatDateOnly(event.eventDate)}</span>
 				<span className='text-xs text-lightgray'>
 					{event.activeImages} activas / {event.totalImages} imágenes
@@ -81,7 +81,7 @@ function EventRow({ event }) {
 					<button type='button' onClick={() => setEditing((value) => !value)} className='cursor-pointer underline'>
 						{editing ? 'Cerrar' : 'Editar'}
 					</button>
-					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-red-400 underline disabled:opacity-50'>
+					<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-danger underline disabled:opacity-50'>
 						Eliminar
 					</button>
 				</span>

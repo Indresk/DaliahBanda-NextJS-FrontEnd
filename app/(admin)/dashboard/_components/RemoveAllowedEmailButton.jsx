@@ -22,7 +22,7 @@ export default function RemoveAllowedEmailButton({ email }) {
 				onClick={handleRemove}
 				disabled={pending}
 				aria-label={`Quitar acceso de ${email}`}
-				className='flex cursor-pointer items-center text-lightgray transition-colors hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50'>
+				className='flex cursor-pointer items-center text-lightgray transition-colors hover:text-danger disabled:cursor-not-allowed disabled:opacity-50'>
 				<MSOIcon>delete</MSOIcon>
 			</button>
 		</div>

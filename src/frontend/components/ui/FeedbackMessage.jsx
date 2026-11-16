@@ -9,7 +9,7 @@ export default function FeedbackMessage({ result }) {
 			role='status'
 			className={twMerge(
 				'text-sm',
-				result.status === 'success' ? 'text-emerald-400' : 'text-red-400',
+				result.status === 'success' ? 'text-success' : 'text-danger',
 			)}>
 			{result.message}
 		</p>

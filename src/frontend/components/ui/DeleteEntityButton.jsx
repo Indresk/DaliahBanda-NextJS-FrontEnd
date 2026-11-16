@@ -24,7 +24,7 @@ export default function DeleteEntityButton({ id, action, label, confirmMessage, 
 
 	return (
 		<div className='mt-6 border-t border-black pt-4'>
-			<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-sm text-red-400 underline disabled:opacity-50'>
+			<button type='button' disabled={pending} onClick={handleDelete} className='cursor-pointer text-sm text-danger underline disabled:opacity-50'>
 				{label}
 			</button>
 			<FeedbackMessage result={result} />

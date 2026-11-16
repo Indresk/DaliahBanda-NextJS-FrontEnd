@@ -3,6 +3,7 @@ import Image from '@/frontend/components/ui/FadeImage';
 import { articlePath } from '@/shared/utils/articles';
 import ArticleByline from './ArticleByline';
 import TagList from './TagList';
+import Heading from '@/frontend/components/ui/Heading';
 
 // Artículo en el listado: miniatura (16:9) y, al lado, título, datos, sinopsis y etiquetas
 export default function ArticleCard({ article, priority = false }) {
@@ -23,11 +24,11 @@ export default function ArticleCard({ article, priority = false }) {
 				/>
 			</Link>
 			<div className='flex min-w-0 flex-col gap-2'>
-				<h2 className='font-headline text-2xl font-bold uppercase leading-tight tracking-tighter'>
+				<Heading size='title' className='leading-tight'>
 					<Link href={articlePath(article.slug)} className='transition-colors hover:text-primary-light'>
 						{article.title}
 					</Link>
-				</h2>
+				</Heading>
 				<ArticleByline article={article} />
 				<p className='text-sm'>{article.synopsis}</p>
 				<TagList tags={article.tags} />

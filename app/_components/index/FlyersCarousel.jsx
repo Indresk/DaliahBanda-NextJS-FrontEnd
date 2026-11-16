@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Image from '@/frontend/components/ui/FadeImage';
+import Heading, { Highlight } from '@/frontend/components/ui/Heading';
 import { useInfiniteCarousel } from '@/frontend/hooks/useInfiniteCarousel';
 import './carousel.css';
 
@@ -11,9 +12,9 @@ export default function FlyersCarousel({ flyers }) {
 
 	return (
 		<section className='flex flex-col px-8 pb-14 md:px-14 gap-8 '>
-			<h2 className='tracking-tighter font-headline uppercase font-bold text-3xl md:text-5xl'>
-				Trayectoria y <span className='text-primary-light'>presentaciones</span>
-			</h2>
+			<Heading>
+				Trayectoria y <Highlight>presentaciones</Highlight>
+			</Heading>
 			<div
 				ref={scrollerRef}
 				role='region'

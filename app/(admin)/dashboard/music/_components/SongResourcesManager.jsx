@@ -1,6 +1,6 @@
 'use client';
 
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Field, { controlClass } from '@/frontend/components/ui/Field';
 import FeedbackMessage from '@/frontend/components/ui/FeedbackMessage';
 import Button from '@/frontend/components/buttons/GeneralButton';
@@ -69,7 +69,7 @@ export default function SongResourcesManager({ songId, resources }) {
 						onDelete={deleteSongResource}
 						summary={
 							<>
-								<Badge tone='neutral'>{KIND_LABELS[resource.kind]}</Badge>
+								<Tag tone='neutral'>{KIND_LABELS[resource.kind]}</Tag>
 								<strong>{resource.label}</strong>
 								{resource.instrument && <span className='text-xs text-lightgray'>{resource.instrument}</span>}
 								<span className='truncate text-xs text-lightgray'>{resource.url}</span>

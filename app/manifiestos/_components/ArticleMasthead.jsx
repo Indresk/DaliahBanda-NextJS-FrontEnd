@@ -1,4 +1,5 @@
 import Image from '@/frontend/components/ui/FadeImage';
+import Heading from '@/frontend/components/ui/Heading';
 
 // Masthead: la imagen principal con ratio fijo 3:1 (recortada con object-cover) y el título encima
 export default function ArticleMasthead({ article }) {
@@ -13,9 +14,11 @@ export default function ArticleMasthead({ article }) {
 				className='object-cover'
 			/>
 			<div className='absolute inset-0 flex items-end bg-linear-to-t from-black/85 via-black/35 to-transparent'>
-				<h1 className='mx-auto w-full max-w-7xl line-clamp-3 px-8 pb-3 font-headline text-xl font-bold uppercase leading-tight tracking-tighter sm:text-3xl md:px-14 md:pb-8 md:text-5xl'>
+				<Heading
+					as='h1'
+					className='mx-auto w-full max-w-7xl line-clamp-3 px-8 pb-3 text-xl leading-tight sm:text-3xl md:px-14 md:pb-8 md:text-5xl'>
 					{article.title}
-				</h1>
+				</Heading>
 			</div>
 		</header>
 	);

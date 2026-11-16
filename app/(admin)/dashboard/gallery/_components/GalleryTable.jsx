@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import MSOIcon from '@/frontend/assets/icons/MSOIcon';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import FeedbackMessage from '@/frontend/components/ui/FeedbackMessage';
 import { bulkUpdateGalleryImages } from '@/back/actions/galleryImages.actions';
 import { formatDateOnly } from '@/shared/utils/format';
@@ -78,11 +78,11 @@ export default function GalleryTable({ items, events, people }) {
 								</div>
 							</td>
 							<td className='py-3 pr-3'>
-								<p className={item.alt ? 'line-clamp-2' : 'italic text-amber-400'}>
+								<p className={item.alt ? 'line-clamp-2' : 'italic text-warning'}>
 									{item.alt || 'Sin texto alternativo'}
 								</p>
 								<p className='mt-1 flex flex-wrap items-center gap-2 text-xs text-lightgray'>
-									<Badge>{item.category}</Badge>
+									<Tag>{item.category}</Tag>
 									<span>{item.event.title}</span>
 									<span>· {item.memberSlugs.map((slug) => peopleBySlug[slug] ?? slug).join(', ') || 'sin integrantes'}</span>
 								</p>
@@ -95,7 +95,7 @@ export default function GalleryTable({ items, events, people }) {
 									onClick={() => run(() => bulkUpdateGalleryImages({ ids: [item.id], changes: { active: !item.active } }))}
 									aria-label={item.active ? 'Desactivar' : 'Activar'}
 									className='flex cursor-pointer items-center gap-1 disabled:opacity-50'>
-									<MSOIcon className={item.active ? 'text-emerald-400' : 'text-lightgray'}>
+									<MSOIcon className={item.active ? 'text-success' : 'text-lightgray'}>
 										{item.active ? 'visibility' : 'visibility_off'}
 									</MSOIcon>
 									<span className='text-xs'>{item.active ? 'Activa' : 'Inactiva'}</span>

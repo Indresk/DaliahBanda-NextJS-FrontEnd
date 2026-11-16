@@ -10,7 +10,7 @@ import {
 	updateAlbumLink,
 } from '@/back/actions/albums.actions';
 import { USER_ROLES } from '@/shared/constants';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import DeleteEntityButton from '@/frontend/components/ui/DeleteEntityButton';
 import AlbumForm from '../_components/AlbumForm';
@@ -63,9 +63,9 @@ export default async function EditAlbumPage({ params }) {
 						<li key={song.id} className='flex flex-wrap items-center gap-3 border-t border-black py-3'>
 							<span className='text-primary-light'>#{song.trackNumber}</span>
 							<strong>{song.title}</strong>
-							<Badge tone={song.active ? 'ok' : 'warn'}>{song.active ? 'Publicada' : 'Oculta'}</Badge>
-							{song.featured && <Badge tone='live'>Destacada</Badge>}
-							{song.audioUrl && <Badge tone='neutral'>Con audio</Badge>}
+							<Tag tone={song.active ? 'success' : 'warning'}>{song.active ? 'Publicada' : 'Oculta'}</Tag>
+							{song.featured && <Tag tone='live'>Destacada</Tag>}
+							{song.audioUrl && <Tag tone='neutral'>Con audio</Tag>}
 							<Link href={`/dashboard/music/${album.id}/songs/${song.id}`} className='ml-auto text-xs underline'>Editar</Link>
 						</li>
 					))}

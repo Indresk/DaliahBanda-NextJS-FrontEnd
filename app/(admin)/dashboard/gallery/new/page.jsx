@@ -23,7 +23,7 @@ export default async function NewGalleryImagePage({ searchParams }) {
 	return (
 		<Card title='Añadir imagen'>
 			{existing && (
-				<p role='status' className='mb-4 text-sm text-amber-400'>
+				<p role='status' className='mb-4 text-sm text-warning'>
 					Esta imagen ya está en la galería.{' '}
 					<Link href={`/dashboard/gallery/${existing.id}`} className='underline'>
 						Editarla

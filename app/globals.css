@@ -8,9 +8,27 @@
 	--font-headline: 'Space Grotesk', sans-serif;
 	--color-darkgray: #1e1e1e;
 	--color-lightgray: #737373;
+	/* Franja clara de los encabezados inclinados (DiagonalBand) */
+	--color-silver: #d8d8d8;
+
+	/* Rosas de la marca. Regla de uso según el tamaño (contraste medido sobre negro y darkgray):
+	   primary: áreas grandes y rellenos (botones, tarjetas, barras), siempre con texto blanco
+	     encima. Nunca texto ni iconos pequeños sobre fondo oscuro (2.7:1).
+	   primary-light: acentos pequeños sobre negro (palabras resaltadas, iconos, etiquetas).
+	   primary-ultra-light: texto pequeño sobre superficies darkgray. */
 	--color-primary: oklch(45.9% 0.187 3.815);
 	--color-primary-light: oklch(59.9% 0.24 5.2);
 	--color-primary-ultra-light: oklch(0.656 0.24 354.316);
+
+	/* Estados: el color base es para texto sobre fondo oscuro; -surface es el fondo de una etiqueta */
+	--color-success: oklch(76.5% 0.177 163.223);
+	--color-success-surface: oklch(37.8% 0.077 168.94);
+	--color-warning: oklch(82.8% 0.189 84.429);
+	--color-warning-surface: oklch(41.4% 0.112 45.904);
+	--color-danger: oklch(70.4% 0.191 22.216);
+	--color-danger-surface: oklch(39.6% 0.141 25.723);
+	--color-neutral: oklch(92% 0.004 286.32);
+	--color-neutral-surface: oklch(37% 0.013 285.805);
 }
 
 :root {
@@ -29,19 +47,23 @@
 	-webkit-text-size-adjust: 100%;
 }
 
-.material-symbols-outlined {
-	font-family: var(--font-material-symbols);
-	font-weight: normal;
-	font-style: normal;
-	font-size: 24px;
-	line-height: 1;
-	letter-spacing: normal;
-	text-transform: none;
-	display: inline-block;
-	white-space: nowrap;
-	word-wrap: normal;
-	direction: ltr;
-	-webkit-font-smoothing: antialiased;
+/* En una capa para que las utilidades (text-base, text-4xl…) puedan cambiar el tamaño del icono:
+   fuera de capa, este font-size ganaba siempre a las clases de Tailwind. */
+@layer components {
+	.material-symbols-outlined {
+		font-family: var(--font-material-symbols);
+		font-weight: normal;
+		font-style: normal;
+		font-size: 24px;
+		line-height: 1;
+		letter-spacing: normal;
+		text-transform: none;
+		display: inline-block;
+		white-space: nowrap;
+		word-wrap: normal;
+		direction: ltr;
+		-webkit-font-smoothing: antialiased;
+	}
 }
 
 img {

@@ -2,7 +2,7 @@ import { requirePageRole } from '@/back/utils/sessionGuard';
 import { USER_ROLES } from '@/shared/constants';
 import { formatDateTime } from '@/shared/utils/format';
 import SubscribeEmailsService from '@/back/services/subscribeEmails.service';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import PageTitle from '@/frontend/components/ui/PageTitle';
 
@@ -45,9 +45,9 @@ export default async function SubscribersPage() {
 							<tr key={item.id} className='border-t border-black'>
 								<td className='py-3 pr-4 break-all'>{item.email}</td>
 								<td className='py-3 pr-4'>
-									<Badge tone={item.isActive ? 'ok' : 'neutral'}>
+									<Tag tone={item.isActive ? 'success' : 'neutral'}>
 										{item.isActive ? 'Activo' : 'Baja'}
-									</Badge>
+									</Tag>
 								</td>
 								<td className='py-3 text-lightgray'>
 									{formatDateTime(item.createdAt, { day: true })}

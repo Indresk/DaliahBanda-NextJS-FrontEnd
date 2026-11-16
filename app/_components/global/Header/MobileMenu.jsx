@@ -79,15 +79,15 @@ export default function MobileMenu() {
 										<NavLink
 											href={item.link}
 											className='w-full inline-block tracking-tighter font-headline transition-colors duration-300'
-											activeClassName='text-pink-500 border-b-2'>
+											activeClassName='text-primary-ultra-light border-b-2'>
 											{item.title}
 										</NavLink>
 									</li>
 								))}
 							</ul>
-							<NavLink href='/sobre-nosotros/comunidad'>
-								<Button fullWidth>Nuestra comunidad</Button>
-							</NavLink>
+							<Button href='/sobre-nosotros/comunidad' fullWidth>
+								Nuestra comunidad
+							</Button>
 						</div>
 					</div>
 				</div>

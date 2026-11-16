@@ -82,7 +82,7 @@ export default function AuthorsField({ defaultValue = [], members }) {
 							<button type='button' aria-label='Bajar' disabled={index === rows.length - 1} onClick={() => move(index, 1)} className='cursor-pointer disabled:opacity-30'>
 								<MSOIcon className='text-xl'>arrow_downward</MSOIcon>
 							</button>
-							<button type='button' aria-label='Quitar autor' onClick={() => remove(index)} className='cursor-pointer text-red-400'>
+							<button type='button' aria-label='Quitar autor' onClick={() => remove(index)} className='cursor-pointer text-danger'>
 								<MSOIcon className='text-xl'>delete</MSOIcon>
 							</button>
 						</span>

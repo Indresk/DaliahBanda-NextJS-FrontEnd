@@ -22,7 +22,7 @@ export default function Breadcrumb({ items }) {
 								{isLast ? (
 									<span
 										aria-current='page'
-										className='font-medium text-gray-500 dark:text-gray-400'>
+										className='font-medium text-lightgray'>
 										{item.label}
 									</span>
 								) : (

@@ -33,7 +33,7 @@ export default function DeleteImageButton({ id }) {
 				type='button'
 				onClick={handleDelete}
 				disabled={pending}
-				className='cursor-pointer self-start bg-red-900 px-4 py-2 font-headline text-sm font-bold uppercase disabled:opacity-50'>
+				className='cursor-pointer self-start bg-danger-surface px-4 py-2 font-headline text-sm font-bold uppercase disabled:opacity-50'>
 				Eliminar imagen
 			</button>
 			<FeedbackMessage result={result} />

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Heading from '@/frontend/components/ui/Heading';
 import PlayButton from '../../_components/global/AudioPlayer/PlayButton';
 import SongOptions from '@/frontend/components/buttons/SongOptions';
 import { SONG_RESOURCE_KINDS, SONG_RESOURCE_ROUTES } from '@/shared/constants';
@@ -30,20 +31,20 @@ export default function TrackList({ album }) {
 						key={song.id}
 						className='flex flex-col gap-4 border-b border-lightgray py-5 last:border-b-0'>
 						<div className='flex gap-4 items-center'>
-							<p className='w-16 shrink-0 font-sans text-5xl text-primary-light'>
+							<p className='w-16 shrink-0 font-headline text-5xl font-bold tracking-tighter text-primary-light'>
 								#{song.trackNumber}
 							</p>
 							<div>
 								<small className='text-xs'>
 									{formatDateOnly(songReleaseDate(song, album))}
 								</small>
-								<h3 className='font-headline text-2xl font-semibold tracking-tight'>
+								<Heading as='h3' size='title'>
 									<Link
 										href={songPath(album, song)}
 										className='hover:underline'>
 										{song.title}
 									</Link>
-								</h3>
+								</Heading>
 								<p className='text-xs'>{song.shortDescription}</p>
 							</div>
 						</div>

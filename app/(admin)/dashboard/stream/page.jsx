@@ -3,7 +3,7 @@ import { DASHBOARD_ROLES, USER_ROLES } from '@/shared/constants';
 import { formatDateTime } from '@/shared/utils/format';
 import StreamStatusService from '@/back/services/streamStatus.service';
 import KickCredentialsService from '@/back/services/kickCredentials.service';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import PageTitle from '@/frontend/components/ui/PageTitle';
 import KickActions from '../_components/KickActions';
@@ -11,9 +11,9 @@ import KickActions from '../_components/KickActions';
 export const metadata = { title: 'Transmisión' };
 
 const OAUTH_MESSAGES = {
-	connected: { tone: 'text-emerald-400', text: 'Kick conectado y suscripción creada.' },
+	connected: { tone: 'text-success', text: 'Kick conectado y suscripción creada.' },
 	error: {
-		tone: 'text-red-400',
+		tone: 'text-danger',
 		text: 'No se pudo completar la conexión con Kick. Inténtalo de nuevo.',
 	},
 };
@@ -46,9 +46,9 @@ export default async function StreamPage({ searchParams }) {
 				<Card
 					title='Estado actual'
 					action={
-						<Badge tone={stream.isLive ? 'live' : 'neutral'}>
+						<Tag tone={stream.isLive ? 'live' : 'neutral'}>
 							{stream.isLive ? 'En vivo' : 'Sin transmisión'}
-						</Badge>
+						</Tag>
 					}>
 					<dl className='grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm'>
 						<dt className='text-lightgray'>Título</dt>
@@ -61,7 +61,7 @@ export default async function StreamPage({ searchParams }) {
 						<dd>{formatDateTime(stream.lastEventAt)}</dd>
 					</dl>
 					{stream.storedIsLive && !stream.isLive && (
-						<p className='mt-4 text-sm text-amber-400'>
+						<p className='mt-4 text-sm text-warning'>
 							El último evento marcaba &quot;en vivo&quot; hace más de 12 horas sin un
 							evento de cierre; se muestra como sin transmisión.
 						</p>
@@ -71,9 +71,9 @@ export default async function StreamPage({ searchParams }) {
 				<Card
 					title='Conexión con Kick'
 					action={
-						<Badge tone={kick.connected ? 'ok' : 'warn'}>
+						<Tag tone={kick.connected ? 'success' : 'warning'}>
 							{kick.connected ? 'Conectado' : 'Sin conectar'}
-						</Badge>
+						</Tag>
 					}>
 					<dl className='mb-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm'>
 						<dt className='text-lightgray'>Conectado desde</dt>

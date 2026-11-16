@@ -3,7 +3,7 @@ import { requirePageRole } from '@/back/utils/sessionGuard';
 import DashboardService from '@/back/services/dashboard.service';
 import { DASHBOARD_ROLES } from '@/shared/constants';
 import { formatDateTime } from '@/shared/utils/format';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import PageTitle from '@/frontend/components/ui/PageTitle';
 
@@ -20,12 +20,12 @@ export default async function Dashboard() {
 			<div className='grid gap-6 md:grid-cols-2'>
 				<Card title='Transmisión'>
 					<div className='flex flex-wrap items-center gap-3'>
-						<Badge tone={stream.isLive ? 'live' : 'neutral'}>
+						<Tag tone={stream.isLive ? 'live' : 'neutral'}>
 							{stream.isLive ? 'En vivo' : 'Sin transmisión'}
-						</Badge>
-						<Badge tone={kick.connected ? 'ok' : 'warn'}>
+						</Tag>
+						<Tag tone={kick.connected ? 'success' : 'warning'}>
 							{kick.connected ? 'Kick conectado' : 'Kick sin conectar'}
-						</Badge>
+						</Tag>
 					</div>
 					{stream.lastEventAt && (
 						<p className='mt-3 text-sm text-lightgray'>

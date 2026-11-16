@@ -1,5 +1,7 @@
 import Image from '@/frontend/components/ui/FadeImage';
 import Link from 'next/link';
+import Heading from '@/frontend/components/ui/Heading';
+import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import { ALBUM_TYPE_LABELS } from '@/shared/constants';
 import { albumPath } from '@/shared/utils/music';
 
@@ -16,12 +18,12 @@ export default function AlbumCard({ album }) {
 				className='aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]'
 			/>
 			<div>
-				<small className='font-headline text-[12px] uppercase tracking-tighter text-primary-light'>
+				<Eyebrow>
 					{ALBUM_TYPE_LABELS[album.type]} · {album.releasedAt.slice(0, 4)}
-				</small>
-				<h3 className='font-headline text-xl font-bold uppercase tracking-tighter group-hover:underline'>
+				</Eyebrow>
+				<Heading as='h3' size='title' className='text-xl group-hover:underline'>
 					{album.title}
-				</h3>
+				</Heading>
 				{album.tagline && <p className='text-sm text-lightgray'>{album.tagline}</p>}
 			</div>
 		</Link>

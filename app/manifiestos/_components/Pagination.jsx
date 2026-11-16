@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Button from '@/frontend/components/buttons/GeneralButton';
 import { articlesPagePath } from '@/shared/utils/articles';
 
 // Páginas que se muestran: la primera, la última y las vecinas de la actual
@@ -11,32 +11,41 @@ function visiblePages(page, totalPages) {
 export default function Pagination({ page, totalPages, tagSlug = null }) {
 	if (totalPages <= 1) return null;
 
-	const linkClass = 'flex min-w-9 items-center justify-center px-3 py-2 font-headline text-sm uppercase transition-colors';
+	const pageClass = 'min-w-9 px-3';
 	const pages = visiblePages(page, totalPages);
 
 	return (
 		<nav aria-label='Paginación' className='flex flex-wrap items-center justify-center gap-2'>
 			{page > 1 && (
-				<Link href={articlesPagePath(page - 1, tagSlug)} rel='prev' className={`${linkClass} bg-darkgray hover:bg-primary`}>
+				<Button href={articlesPagePath(page - 1, tagSlug)} rel='prev' variant='surface' size='sm'>
 					← Anterior
-				</Link>
+				</Button>
 			)}
 			{pages.map((n, index) => (
 				<span key={n} className='contents'>
 					{index > 0 && n - pages[index - 1] > 1 && <span aria-hidden='true' className='text-lightgray'>…</span>}
 					{n === page ? (
-						<span aria-current='page' className={`${linkClass} bg-primary`}>{n}</span>
-					) : (
-						<Link href={articlesPagePath(n, tagSlug)} aria-label={`Página ${n}`} className={`${linkClass} bg-darkgray hover:bg-primary`}>
+						<span
+							aria-current='page'
+							className='flex min-w-9 items-center justify-center bg-primary px-3 py-2 font-headline text-sm font-bold uppercase'>
 							{n}
-						</Link>
+						</span>
+					) : (
+						<Button
+							href={articlesPagePath(n, tagSlug)}
+							aria-label={`Página ${n}`}
+							variant='surface'
+							size='sm'
+							className={pageClass}>
+							{n}
+						</Button>
 					)}
 				</span>
 			))}
 			{page < totalPages && (
-				<Link href={articlesPagePath(page + 1, tagSlug)} rel='next' className={`${linkClass} bg-darkgray hover:bg-primary`}>
+				<Button href={articlesPagePath(page + 1, tagSlug)} rel='next' variant='surface' size='sm'>
 					Siguiente →
-				</Link>
+				</Button>
 			)}
 		</nav>
 	);

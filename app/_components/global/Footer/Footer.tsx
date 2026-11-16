@@ -2,7 +2,7 @@ import Link from 'next/link';
 import DaliahLogo from '@/frontend/assets/svg/DaliahLogo';
 import MSOIcon from '@/frontend/assets/icons/MSOIcon';
 import EmailUpdatesForm from './EmailUpdatesForm'; // Componente de cliente
-import ShareButton from './ShareButton'; // Componente de cliente
+import ShareButton from '@/frontend/components/buttons/ShareButton'; // Componente de cliente
 
 export default function Footer() {
 	return (
@@ -40,7 +40,7 @@ export default function Footer() {
 				<p className='text-sm tracking-widest uppercase text-lightgray text-center md:text-left'>
 					2018 - Daliah Banda
 				</p>
-				<div className='flex gap-4 text-primary flex-wrap items-center'>
+				<div className='flex gap-4 text-primary-light flex-wrap items-center'>
 					<ShareButton />
 					<a href='mailto:daliahbanda@gmail.com' className='h-6'>
 						<MSOIcon

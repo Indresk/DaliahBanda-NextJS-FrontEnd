@@ -1,6 +1,5 @@
 import Button from '@/frontend/components/buttons/GeneralButton';
 import DaliahLogo from '@/frontend/assets/svg/DaliahLogo';
-import Link from 'next/link';
 
 export default function NotFound() {
 	return (
@@ -17,11 +16,9 @@ export default function NotFound() {
 						<strong>Página no encontrada...</strong>
 					</h2>
 				</div>
-				<Link href='/'>
-					<Button variant='textLink' size='noPadding' rigthArrow>
-						Volver al inicio
-					</Button>
-				</Link>
+				<Button href='/' variant='textLink' size='noPadding' rightArrow>
+					Volver al inicio
+				</Button>
 			</div>
 		</div>
 	);

@@ -4,7 +4,7 @@ import { requirePageRole } from '@/back/utils/sessionGuard';
 import AlbumsService from '@/back/services/albums.service';
 import { ALBUM_TYPE_LABELS, USER_ROLES } from '@/shared/constants';
 import { formatDateOnly } from '@/shared/utils/format';
-import Badge from '@/frontend/components/ui/Badge';
+import Tag from '@/frontend/components/ui/Tag';
 import Card from '@/frontend/components/ui/Card';
 import PageTitle from '@/frontend/components/ui/PageTitle';
 
@@ -35,8 +35,8 @@ export default async function MusicPage() {
 								<Image src={album.coverUrl} alt='' fill unoptimized sizes='56px' className='object-cover' />
 							</div>
 							<strong>{album.title}</strong>
-							<Badge tone='neutral'>{ALBUM_TYPE_LABELS[album.type]}</Badge>
-							<Badge tone={album.active ? 'ok' : 'warn'}>{album.active ? 'Publicado' : 'Oculto'}</Badge>
+							<Tag tone='neutral'>{ALBUM_TYPE_LABELS[album.type]}</Tag>
+							<Tag tone={album.active ? 'success' : 'warning'}>{album.active ? 'Publicado' : 'Oculto'}</Tag>
 							<span className='text-xs text-lightgray'>
 								/{album.slug} · {album.songCount} canciones · {formatDateOnly(album.releasedAt)}
 							</span>

@@ -8,6 +8,7 @@ import JsonLd from '@/frontend/seo/JsonLd';
 import { buildBreadcrumbSchema } from '@/frontend/seo/schema/breadcrumb';
 import { albumsCrumbs } from '../../../_lib/breadcrumbs';
 import BackLink from '../../../_components/BackLink';
+import Heading from '@/frontend/components/ui/Heading';
 
 const SongResourcePage = async ({ params }) => {
 	const { album: albumSlug, song: songSlug, resource: route } = await params;
@@ -33,15 +34,15 @@ const SongResourcePage = async ({ params }) => {
 				)}
 			/>
 			<div className='flex items-start justify-between gap-4 border-b border-white pb-2'>
-				<h1 className='text-2xl font-semibold md:text-3xl'>
+				<Heading as='h1' size='title' className='md:text-3xl'>
 					{config.label} de {song.title}
-				</h1>
+				</Heading>
 				<BackLink href={songPath(song.album, song)} />
 			</div>
 			<div className='flex flex-col gap-6 bg-darkgray p-6'>
 				{[...groups].map(([instrument, items]) => (
 					<div key={instrument} className='flex flex-col gap-2'>
-						{instrument && <h2 className='font-bold'>{instrument}</h2>}
+						{instrument && <Heading size='small'>{instrument}</Heading>}
 						<ul className='flex flex-col gap-1 text-sm'>
 							{items.map((item) => (
 								<li key={item.url}>
