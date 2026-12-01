@@ -2,6 +2,9 @@ import Image from '@/frontend/components/ui/FadeImage';
 import Link from 'next/link';
 import { buildMetadata } from '@/frontend/seo/buildMetadata';
 import { aboutMeta } from '@/frontend/seo/pages/about.meta';
+import Heading, { Highlight } from '@/frontend/components/ui/Heading';
+import Button from '@/frontend/components/buttons/GeneralButton';
+import Eyebrow from '../../src/frontend/components/ui/Eyebrow';
 
 export const metadata = buildMetadata(aboutMeta);
 
@@ -30,43 +33,73 @@ export default function AboutUs() {
 	return (
 		<div className='flex flex-col gap-14 px-8 py-14 md:px-14'>
 			<section className='flex flex-col gap-6'>
-				<h1 className={`${headline} text-4xl md:text-6xl`}>Sobre nosotros</h1>
-				<ul className='grid gap-4 md:grid-cols-4'>
-					{GROUP_IMAGES.map((image) => (
-						<li key={image.url} className={`relative ${image.className}`}>
-							<Image
-								fill
-								sizes='(min-width: 768px) 50vw, 100vw'
-								src={image.url}
-								alt={image.alt}
-								className='object-cover'
-							/>
-						</li>
-					))}
-				</ul>
+				<Heading as='h1' size='display' subtitle='Desde 2018, Bogotá Colombia'>
+					Sobre nosotros
+				</Heading>
 			</section>
 
-			<section className='flex max-w-3xl flex-col gap-6'>
-				<h2 className={`${headline} text-3xl md:text-5xl`}>¿Quiénes somos?</h2>
-				<p>
-					Somos una agrupación musical <strong>colombiana</strong> con más de
-					ocho años de trayectoria en la escena alternativa. Nuestra propuesta
-					nace del punk rock y el pop punk clásico, integrando la complejidad
-					del metal progresivo para crear un sonido energético y contemporáneo.
-				</p>
-				<p>
-					En nuestras letras abordamos temáticas{' '}
-					<strong>emocionales, sociales y políticas</strong>, invitando a la
-					reflexión personal y colectiva.
-				</p>
+			<section className='flex flex-col md:flex-row gap-6 '>
+				<div className='relative aspect-square w-full basis-1/2'>
+					<Image
+						fill
+						sizes='(min-width: 768px) 50vw, 100vw'
+						src='https://assets.daliahbanda.com/images/live/unal/show-randb3/unal-postentrevista-3-v1.jpg'
+						alt='Toda la banda posando durante la entrevista después de la tercera edición del Rock and Blend.'
+					/>
+				</div>
+
+				<div className='flex max-w-3xl flex-col justify-center gap-6 md:pl-18 basis-1/2'>
+					<Heading>¿Quiénes somos?</Heading>
+					<p>
+						Somos una agrupación musical <strong>colombiana</strong> con más de
+						ocho años de trayectoria en la escena alternativa. Nuestra propuesta
+						nace del punk rock y el pop punk clásico, integrando la complejidad
+						del metal progresivo para crear un sonido energético y
+						contemporáneo.
+					</p>
+					<p>
+						En nuestras letras abordamos temáticas{' '}
+						<strong>emocionales, sociales y políticas</strong>, invitando a la
+						reflexión personal y colectiva.
+					</p>
+				</div>
+			</section>
+
+			<section className='flex flex-col-reverse md:flex-row gap-6'>
+				<div className='flex max-w-3xl flex-col justify-center gap-6 lg:pr-18 basis-1/2'>
+					<div>
+						<Eyebrow>Cómo nos conocimos</Eyebrow>
+						<Heading>
+							Amigos antes que <Highlight>banda</Highlight>
+						</Heading>
+					</div>
+					<p>
+						Daliah nació en marzo de 2018, en la época universitaria de todos.
+						Somos un grupo de <strong>jóvenes</strong> y la mayoría venimos de
+						la <strong>Universidad Nacional</strong>.
+					</p>
+					<p>
+						Somos muy buenos amigos, casi una familia. Nos gusta apoyarnos por
+						dentro, y eso se exterioriza en las canciones: lo que pasa en el
+						ensayo se escucha en el escenario.
+					</p>
+				</div>
+				<div className='relative aspect-square w-full basis-1/2'>
+					<Image
+						fill
+						sizes='(min-width: 768px) 50vw, 100vw'
+						src='https://assets.daliahbanda.com/images/backstage/backstage-usb6-v1.jpeg'
+						alt='Silvia y Nico tomando jugo despues del evento en la Universidad San Buenaventura'
+					/>
+				</div>
 			</section>
 
 			<section className='flex max-w-3xl flex-col gap-6'>
 				<div>
-					<h2 className={`${headline} text-3xl md:text-5xl`}>
-						Estilo musical e{' '}
-						<span className='text-primary-light'>influencias</span>
-					</h2>
+					<Heading>
+						Estilo musical e <Highlight>influencias</Highlight>{' '}
+					</Heading>
+
 					<h3 className='font-headline text-sm uppercase tracking-tighter text-lightgray'>
 						Metalcore, Pop Emo Punk y Rock Alternativo
 					</h3>
@@ -85,18 +118,21 @@ export default function AboutUs() {
 			</section>
 
 			<section className='flex flex-col gap-4 bg-darkgray p-6 md:p-10'>
-				<h2 className={`${headline} text-2xl md:text-4xl`}>
-					Conoce a los <span className='text-primary-light'>integrantes</span>
-				</h2>
+				<Heading size='title'>
+					Conoce a los <Highlight>integrantes</Highlight>{' '}
+				</Heading>
 				<p>
 					Conoce a quienes forman Daliah hoy y la historia de las personas que
 					han pasado por la banda desde 2018.
 				</p>
-				<Link
+				<Button
 					href='/sobre-nosotros/integrantes'
-					className='w-fit font-headline font-bold uppercase text-primary-light hover:underline'>
-					Ver integrantes →
-				</Link>
+					variant='textLink'
+					rightArrow
+					size='noPadding'
+					className='self-start'>
+					Ver integrantes
+				</Button>
 			</section>
 		</div>
 	);

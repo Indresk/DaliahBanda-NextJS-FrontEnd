@@ -5,7 +5,7 @@ import NavLink from '@/frontend/components/util/NavLink';
 import Button from '@/frontend/components/buttons/GeneralButton';
 import { useBlockScroll } from '@/frontend/hooks/useBlockScroll.js';
 import './header.css';
-import { navigationLinks } from './navigationLinks';
+import { highlightButton, navigationLinks } from './navigationLinks';
 
 export default function MobileMenu() {
 	const [dropdown, setDropdown] = useState(false);
@@ -85,8 +85,8 @@ export default function MobileMenu() {
 									</li>
 								))}
 							</ul>
-							<Button href='/sobre-nosotros/comunidad' fullWidth>
-								Nuestra comunidad
+							<Button href={highlightButton.link} fullWidth>
+								{highlightButton.title}
 							</Button>
 						</div>
 					</div>

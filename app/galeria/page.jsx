@@ -14,7 +14,11 @@ export default async function GalleryIndex() {
 	const rows = events.slice(3);
 
 	if (events.length === 0) {
-		return <p className='px-8 pb-14 md:px-14'>Todavía no hay eventos en la galería.</p>;
+		return (
+			<p className='px-8 pb-14 md:px-14'>
+				Todavía no hay eventos en la galería.
+			</p>
+		);
 	}
 
 	return (

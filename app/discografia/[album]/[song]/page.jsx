@@ -1,6 +1,10 @@
 import { notFound } from 'next/navigation';
 import PlayButton from '../../../_components/global/AudioPlayer/PlayButton';
-import { getAlbum, getRelatedWorks, getSong } from '@/back/services/music.cache';
+import {
+	getAlbum,
+	getRelatedWorks,
+	getSong,
+} from '@/back/services/music.cache';
 import { buildMetadata } from '@/frontend/seo/buildMetadata';
 import { songMeta } from '@/frontend/seo/pages/albums.meta';
 import { toPlayerQueue, toPlayerTrack } from '@/frontend/utils/playerTrack';
@@ -13,6 +17,7 @@ import RelatedWorks from '../../_components/RelatedWorks';
 import SongResources from '../../_components/SongResources';
 import StreamingLinks from '../../_components/StreamingLinks';
 import Heading from '@/frontend/components/ui/Heading';
+import { toEditorHtml } from '@/frontend/utils/richText';
 
 export async function generateMetadata({ params }) {
 	const { album, song: songSlug } = await params;
@@ -31,7 +36,10 @@ const Section = ({ title, children }) => (
 export default async function SongPage({ params }) {
 	const { album: albumSlug, song: songSlug } = await params;
 	// El álbum ya está en caché por el layout; da la cola de reproducción
-	const [song, album] = await Promise.all([getSong(albumSlug, songSlug), getAlbum(albumSlug)]);
+	const [song, album] = await Promise.all([
+		getSong(albumSlug, songSlug),
+		getAlbum(albumSlug),
+	]);
 	if (!song || !album) notFound();
 
 	const related = await getRelatedWorks(song.album.id, song.id);
@@ -59,7 +67,9 @@ export default async function SongPage({ params }) {
 						</div>
 					)}
 					<div className='flex flex-col gap-4'>
-						<p className='text-lg'>{song.longDescription || song.shortDescription}</p>
+						<p className='text-lg'>
+							{song.longDescription || song.shortDescription}
+						</p>
 						<StreamingLinks links={links} />
 					</div>
 				</div>
@@ -67,7 +77,11 @@ export default async function SongPage({ params }) {
 			</header>
 
 			<div className='flex flex-col gap-8 bg-darkgray p-6'>
-				<SongResources album={song.album} song={song} resources={song.resources} />
+				<SongResources
+					album={song.album}
+					song={song}
+					resources={song.resources}
+				/>
 				{song.themes.length > 0 && (
 					<Section title='Temas que trata la canción'>
 						<ul className='list-inside list-disc text-sm'>
@@ -79,12 +93,18 @@ export default async function SongPage({ params }) {
 				)}
 				{song.story && (
 					<Section title='Historia'>
-						<p className='whitespace-pre-line text-sm'>{song.story}</p>
+						<div
+							className='whitespace-pre-line text-sm'
+							dangerouslySetInnerHTML={{
+								__html: toEditorHtml(song.story),
+							}}></div>
 					</Section>
 				)}
 				{song.acknowledgments && (
 					<Section title='Agradecimientos'>
-						<p className='whitespace-pre-line text-sm'>{song.acknowledgments}</p>
+						<p className='whitespace-pre-line text-sm'>
+							{song.acknowledgments}
+						</p>
 					</Section>
 				)}
 			</div>

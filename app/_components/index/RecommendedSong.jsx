@@ -10,9 +10,14 @@ import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import { useRouter } from 'next/navigation';
 import { ALBUM_TYPE_LABELS, STREAMING_PLATFORMS } from '@/shared/constants';
 import { formatDateOnly } from '@/shared/utils/format';
-import { resolveSongCover, songPath, songReleaseDate } from '@/shared/utils/music';
+import {
+	resolveSongCover,
+	songPath,
+	songReleaseDate,
+} from '@/shared/utils/music';
 import { usePlayerStore } from '@/frontend/stores/playerStore';
 import { toPlayerTrack } from '@/frontend/utils/playerTrack';
+import StreamingIcons from '@/frontend/assets/svg/AudioStreamingPlatforms';
 
 // Canción recomendada del inicio (la destacada más reciente) y obras relacionadas.
 // "Escuchar" reproduce la canción con el reproductor interno; sin audio lleva a su página.
@@ -31,11 +36,10 @@ export default function RecommendedSong({ song, related }) {
 
 	return (
 		<section className='play-music-container bg-darkgray'>
-			{/* <Link to='/discografia'> */}
-			<Button onClick={handleRecommend} fullWidth size='lg' rightArrow>
+			<Button href='/discografia' fullWidth size='lg' rightArrow>
 				<h2>Nuestra música</h2>
 			</Button>
-			{/* </Link> */}
+
 			<div className='song-info-container px-8 py-14 md:px-14 flex flex-col lg:flex-row gap-7'>
 				<div className='title-container flex flex-col justify-center order-2 lg:order-1 gap-8 basis-[50%] xl:basis-[70%]'>
 					<div className='description-section flex items-center gap-4'>
@@ -55,10 +59,21 @@ export default function RecommendedSong({ song, related }) {
 						</div>
 					</div>
 					{links.length > 0 && (
-						<div className='streaming-platforms grid grid-cols-2 sm:grid-cols-4 mt-7 '>
+						<div className='streaming-platforms grid grid-cols-2 sm:grid-cols-4'>
 							{links.map((link) => (
-								<a key={link.platform} href={link.url} target='_blank' rel='noopener noreferrer' className='hover:text-primary-light'>
-									{STREAMING_PLATFORMS[link.platform] ?? link.platform}
+								<a
+									key={link.platform}
+									href={link.url}
+									target='_blank'
+									rel='noopener noreferrer'
+									className='hover:text-primary-light flex gap-4'>
+									<StreamingIcons
+										icon={
+											STREAMING_PLATFORMS[link.platform] ?? link.platform
+										}></StreamingIcons>
+									<span>
+										{STREAMING_PLATFORMS[link.platform] ?? link.platform}
+									</span>
 								</a>
 							))}
 						</div>
@@ -66,10 +81,10 @@ export default function RecommendedSong({ song, related }) {
 					{relatedItems.length > 0 && (
 						<>
 							<hr className='text-lightgray' />
-							<div className='flex justify-around items-center flex-wrap md:flex-nowrap w-full'>
-								<Heading as='h3' size='title' className='hidden md:block'>
-									Podría interesarte
-								</Heading>
+							<Heading as='h3' size='title' className='hidden md:block'>
+								Podría interesarte
+							</Heading>
+							<div className='flex justify-around items-center flex-wrap md:flex-nowrap w-full gap-4'>
 								{relatedItems.map(({ key, ...item }) => (
 									<YmalItem key={key} item={item} />
 								))}

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import DaliahLogo from '@/frontend/assets/svg/DaliahLogo';
 import MobileMenu from './MobileMenu';
 import LiveBanner from './LiveBanner';
-import { navigationLinks } from './navigationLinks';
+import { highlightButton, navigationLinks } from './navigationLinks';
 import { getLiveStatus } from '@/back/services/liveStatus.cache';
 import './header.css';
 
@@ -44,8 +44,11 @@ export default async function Header() {
 						{/* SMALL */}
 						<MobileMenu />
 
-						<Button href='/sobre-nosotros/comunidad' size='sm' className='hidden md:flex'>
-							Nuestra comunidad
+						<Button
+							href={highlightButton.link}
+							size='sm'
+							className='hidden md:flex'>
+							{highlightButton.title}
 						</Button>
 					</div>
 				</nav>

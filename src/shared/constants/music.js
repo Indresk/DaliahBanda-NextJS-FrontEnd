@@ -14,9 +14,8 @@ export const ALBUM_TYPE_LABELS = Object.freeze({
 // Plataformas donde se puede escuchar (clave → nombre)
 export const STREAMING_PLATFORMS = Object.freeze({
 	spotify: 'Spotify',
-	apple: 'Apple Music',
-	youtube: 'YouTube Music',
-	amazon: 'Amazon Music',
+	soundCloud: 'SoundCloud',
+	youtube: 'YouTube',
 });
 
 export const SONG_RESOURCE_KINDS = Object.freeze({
@@ -30,7 +29,10 @@ export const SONG_RESOURCE_KINDS = Object.freeze({
 export const SONG_RESOURCE_ROUTES = Object.freeze({
 	stems: { kind: SONG_RESOURCE_KINDS.STEM, label: 'Stems' },
 	partituras: { kind: SONG_RESOURCE_KINDS.SCORE, label: 'Partituras' },
-	'letra-y-acordes': { kind: SONG_RESOURCE_KINDS.LYRICS, label: 'Letra y acordes' },
+	'letra-y-acordes': {
+		kind: SONG_RESOURCE_KINDS.LYRICS,
+		label: 'Letra y acordes',
+	},
 });
 
 export const MUSIC = Object.freeze({

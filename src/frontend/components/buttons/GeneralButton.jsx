@@ -21,7 +21,8 @@ const variants = {
 	},
 	// Botón con borde gris para acciones secundarias en grupo (compartir, copiar enlace)
 	outline: {
-		button: 'border border-lightgray text-white bg-transparent hover:border-primary',
+		button:
+			'border border-lightgray text-white bg-transparent hover:border-primary',
 		fill: 'bg-primary',
 	},
 	// Botón sobre superficie darkgray (paginación)

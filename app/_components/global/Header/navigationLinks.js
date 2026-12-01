@@ -6,3 +6,8 @@ export const navigationLinks = [
 	{ title: 'Manifiestos', link: '/manifiestos' },
 	{ title: 'Integrantes', link: '/sobre-nosotros/integrantes' },
 ];
+
+export const highlightButton = {
+	title: 'Sobre Nosotros',
+	link: '/sobre-nosotros',
+};
