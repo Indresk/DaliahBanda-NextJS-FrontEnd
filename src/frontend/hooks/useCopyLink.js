@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-// Copia un enlace al portapapeles. Una ruta interna ('/discografia/…') se completa con el dominio.
+// Copia un enlace al portapapeles (`copy`; una ruta interna '/discografia/…' se completa con el
+// dominio) o un texto sin tocar (`copyText`).
 // `copied` queda en true durante `resetMs` para mostrar la confirmación.
 export function useCopyLink(resetMs = 2000) {
 	const [copied, setCopied] = useState(false);
@@ -10,10 +11,10 @@ export function useCopyLink(resetMs = 2000) {
 
 	useEffect(() => () => clearTimeout(timer.current), []);
 
-	async function copy(url = window.location.href) {
-		const absolute = url.startsWith('/') ? `${window.location.origin}${url}` : url;
+	// Copia el texto tal cual (biografías, textos para copiar y pegar)
+	async function copyText(text) {
 		try {
-			await navigator.clipboard.writeText(absolute);
+			await navigator.clipboard.writeText(text);
 		} catch {
 			return false;
 		}
@@ -23,5 +24,9 @@ export function useCopyLink(resetMs = 2000) {
 		return true;
 	}
 
-	return { copied, copy };
+	function copy(url = window.location.href) {
+		return copyText(url.startsWith('/') ? `${window.location.origin}${url}` : url);
+	}
+
+	return { copied, copy, copyText };
 }

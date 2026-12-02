@@ -172,6 +172,11 @@ Sección pública `/manifiestos` (landing y listado paginado), `/manifiestos/pag
   en `/dashboard/lineup`, con export y `pnpm db:seed:lineup`. En `/sobre-nosotros/integrantes` se ve como gráfico
   (`LineupChart`: una fila por persona, barras por rol, líneas de lanzamientos; los cálculos están en
   `app/sobre-nosotros/_lib/timeline.js`) y como lista, en pestañas (`ui/Tabs`, ambos paneles en el HTML).
+- `/sobre-nosotros/contacto/prensa` (sala de prensa): biografía, logos, fotos (enlazan a `/galeria`), formación
+  activa y último lanzamiento (la canción destacada). El contenido fijo y los enlaces pendientes (`PENDING_LINKS`:
+  press kit, rider, stage plot y guías de marca) están en `prensa/_lib/press.js`.
+- Copiar al portapapeles: `buttons/CopyLinkButton` (enlace; completa rutas internas con el dominio) y
+  `buttons/CopyTextButton` (texto tal cual), ambos sobre `useCopyLink` (`copy` / `copyText`).
 - **Migas de pan** con rutas paralelas: `app/discografia/@breadcrumb` y `app/sobre-nosotros/@breadcrumb`
   pintan `ui/Breadcrumb` en el servidor con los títulos reales. La lógica de las migas está en
   `_lib/breadcrumbs.js` de cada sección y la reutiliza el JSON-LD (`BreadcrumbList`). Una ruta

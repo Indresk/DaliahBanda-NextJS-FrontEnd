@@ -2,6 +2,8 @@ import Image from 'next/image';
 
 const LOGO_SRC =
 	'https://assets.daliahbanda.com/brand/logos/icon/logo-d-daliah-vector-v1.svg';
+const LOGO_COMPLETO_SRC =
+	'https://assets.daliahbanda.com/brand/logos/full/logo-daliah-vector.svg';
 
 export default function DaliahLogo({
 	invert = true,
@@ -18,6 +20,25 @@ export default function DaliahLogo({
 			{...props}
 			src={LOGO_SRC}
 			alt='Logo de Daliah Banda'
+		/>
+	);
+}
+
+export function DaliahLogoCompleto({
+	invert = true,
+	className = '',
+	...props
+}) {
+	const classes = [invert && 'invert', className].filter(Boolean).join(' ');
+
+	return (
+		<Image
+			width={1024}
+			height={528}
+			className={classes || undefined}
+			{...props}
+			src={LOGO_COMPLETO_SRC}
+			alt='Logo completo de Daliah Banda'
 		/>
 	);
 }

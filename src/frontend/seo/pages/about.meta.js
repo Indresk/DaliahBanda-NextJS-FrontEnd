@@ -30,6 +30,13 @@ export const contactMeta = {
 	indexable: false,
 };
 
+export const pressMeta = {
+	title: 'Prensa y medios',
+	description:
+		'Sala de prensa de Daliah Banda: biografía, logos oficiales, fotos, rider técnico y guías de marca para medios y organizadores.',
+	path: '/sobre-nosotros/contacto/prensa',
+};
+
 export const comunityMeta = {
 	title: 'Nuestra Comunidad',
 	description:
