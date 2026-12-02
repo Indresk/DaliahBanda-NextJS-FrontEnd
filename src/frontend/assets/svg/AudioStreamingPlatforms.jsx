@@ -7,7 +7,8 @@ export function Spotify() {
 			width='24'
 			height='24'
 			viewBox='0 0 335 335'
-			fill='currentColor'>
+			fill='currentColor'
+			className='w-full h-full'>
 			<title>Visita nuestro Spotify</title>
 			<path d='M266.561 148.481c-53.988-32.063-143.04-35.01-194.579-19.368-8.279 2.511-17.03-2.16-19.536-10.437-2.508-8.282 2.159-17.028 10.44-19.543 59.165-17.958 157.512-14.49 219.665 22.404 7.446 4.421 9.885 14.034 5.474 21.465-4.416 7.444-14.039 9.9-21.464 5.479m-1.767 47.487c-3.788 6.147-11.825 8.074-17.963 4.301-45.008-27.666-113.643-35.682-166.893-19.518-6.904 2.085-14.199-1.806-16.296-8.7a13.076 13.076 0 018.708-16.284c60.83-18.461 136.452-9.521 188.148 22.25 6.138 3.78 8.07 11.82 4.296 17.951m-20.495 45.606a10.431 10.431 0 01-14.354 3.474c-39.33-24.038-88.835-29.466-147.135-16.149a10.432 10.432 0 01-12.496-7.848 10.425 10.425 0 017.85-12.501c63.8-14.583 118.526-8.307 162.672 18.669a10.44 10.44 0 013.463 14.355M167.484 0C74.988 0 0 74.985 0 167.484c0 92.508 74.988 167.49 167.486 167.49 92.502 0 167.488-74.982 167.488-167.49C334.974 74.986 259.989 0 167.486 0' />
 		</svg>
@@ -21,7 +22,8 @@ export function Youtube() {
 			width='24px'
 			height='24px'
 			viewBox='0 0 32 32'
-			xmlns='http://www.w3.org/2000/svg'>
+			xmlns='http://www.w3.org/2000/svg'
+			className='w-full h-full'>
 			<title>Visita nuestro Youtube</title>
 			<path d='M29.41,9.26a3.5,3.5,0,0,0-2.47-2.47C24.76,6.2,16,6.2,16,6.2s-8.76,0-10.94.59A3.5,3.5,0,0,0,2.59,9.26,36.13,36.13,0,0,0,2,16a36.13,36.13,0,0,0,.59,6.74,3.5,3.5,0,0,0,2.47,2.47C7.24,25.8,16,25.8,16,25.8s8.76,0,10.94-.59a3.5,3.5,0,0,0,2.47-2.47A36.13,36.13,0,0,0,30,16,36.13,36.13,0,0,0,29.41,9.26ZM13.2,20.2V11.8L20.47,16Z' />
 		</svg>
@@ -34,9 +36,9 @@ export function SoundCloud() {
 			xmlns='http://www.w3.org/2000/svg'
 			width='24'
 			height='24'
-			viewBox='0 0 992 992'
+			viewBox='78 78 836 836'
 			fill='currentColor'
-			transform='scale(1.2)'>
+			className='w-full h-full'>
 			<title>Visita nuestro SoundCloud</title>
 			<path d='M602,694 C573,694 545,694 517,694 C507,694 498,692 492,684 C488,678 487,671 487,665 C487,565 487,465 487,366 C487,353 492,344 503,338 C533,323 564,318 597,320 C629,323 659,332 687,350 C729,377 757,415 770,463 C770,465 770,466 771,468 C777,467 782,466 788,466 C844,459 898,495 911,551 C921,592 910,629 881,659 C859,681 833,692 802,693 C777,695 752,694 726,694 C685,694 644,694 602,694z' />
 			<path d='M459,482 C462,514 462,546 461,578 C461,605 459,632 456,659 C454,667 453,676 452,685 C452,691 448,695 442,695 C437,695 433,691 433,685 C430,666 429,646 428,627 C424,587 424,548 425,508 C425,481 426,454 429,427 C430,412 431,397 433,382 C433,376 437,373 442,373 C447,373 452,377 452,382 C454,400 455,417 456,435 C458,450 459,466 459,482z' />
@@ -50,8 +52,18 @@ export function SoundCloud() {
 	);
 }
 
-export default function StreamingIcons({ icon }) {
-	if (icon === STREAMING_PLATFORMS.spotify) return <Spotify />;
-	if (icon === STREAMING_PLATFORMS.youtube) return <Youtube />;
-	if (icon === STREAMING_PLATFORMS.soundCloud) return <SoundCloud />;
+const ICONS = {
+	[STREAMING_PLATFORMS.spotify]: Spotify,
+	[STREAMING_PLATFORMS.youtube]: Youtube,
+	[STREAMING_PLATFORMS.soundCloud]: SoundCloud,
+};
+
+export default function StreamingIcons({ icon, className }) {
+	const Icon = ICONS[icon];
+	if (!Icon) return null;
+	return (
+		<div className={className || undefined}>
+			<Icon />
+		</div>
+	);
 }

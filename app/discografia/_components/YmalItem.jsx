@@ -37,7 +37,7 @@ export default function YmalItem({ item }) {
 					</Heading>
 				</div>
 			</div>
-			<div className='flex items-center'>
+			<div className='flex items-center relative'>
 				{item.track ? (
 					<PlayButton track={item.track}>
 						<SongOptions />
@@ -49,7 +49,9 @@ export default function YmalItem({ item }) {
 				)}
 				<SongOptions onClick={() => copy(item.href)} lastChild variant='link' />
 				{copied && (
-					<span role='status' className='ml-2 text-xs text-primary-ultra-light'>
+					<span
+						role='status'
+						className='ml-2 text-xs text-primary-ultra-light absolute top-0 right-0'>
 						Enlace copiado
 					</span>
 				)}

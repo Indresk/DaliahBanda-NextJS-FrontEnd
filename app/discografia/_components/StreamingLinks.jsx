@@ -1,5 +1,6 @@
 import MSOIcon from '@/frontend/assets/icons/MSOIcon';
 import { STREAMING_PLATFORMS } from '@/shared/constants';
+import StreamingIcons from '@/frontend/assets/svg/AudioStreamingPlatforms';
 
 // Enlaces para escuchar en otras plataformas (no pinta nada si no hay ninguno)
 export default function StreamingLinks({ links }) {
@@ -13,9 +14,12 @@ export default function StreamingLinks({ links }) {
 						href={link.url}
 						target='_blank'
 						rel='noopener noreferrer'
-						className='flex items-center gap-2 text-sm hover:text-primary-light'>
-						<MSOIcon className='text-primary-light'>headphones</MSOIcon>
-						{STREAMING_PLATFORMS[link.platform] ?? link.platform}
+						className='hover:text-primary-light text-sm flex gap-4'>
+						<StreamingIcons
+							icon={
+								STREAMING_PLATFORMS[link.platform] ?? link.platform
+							}></StreamingIcons>
+						<span>{STREAMING_PLATFORMS[link.platform] ?? link.platform}</span>
 					</a>
 				</li>
 			))}

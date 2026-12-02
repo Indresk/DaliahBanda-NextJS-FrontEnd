@@ -68,10 +68,9 @@ export default function RecommendedSong({ song, related }) {
 									rel='noopener noreferrer'
 									className='hover:text-primary-light flex gap-4'>
 									<StreamingIcons
-										icon={
-											STREAMING_PLATFORMS[link.platform] ?? link.platform
-										}></StreamingIcons>
-									<span>
+										icon={STREAMING_PLATFORMS[link.platform] ?? link.platform}
+										className='basis-1/4'></StreamingIcons>
+									<span className='basis-3/4 flex items-center'>
 										{STREAMING_PLATFORMS[link.platform] ?? link.platform}
 									</span>
 								</a>
