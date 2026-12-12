@@ -18,7 +18,7 @@ export default function FeatureCard({ image, title, children, action, className,
 						<Image
 							width={image.width}
 							height={image.height}
-							sizes='(min-width: 768px) 45vw, 100vw'
+							sizes='(min-width: 768px) calc(45vw - 64px), calc(100vw - 64px)'
 							className='aspect-4/3 w-full object-cover'
 							src={image.src}
 							alt={image.alt}

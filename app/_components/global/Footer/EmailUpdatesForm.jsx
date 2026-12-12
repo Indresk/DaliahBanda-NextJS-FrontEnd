@@ -46,7 +46,8 @@ export default function EmailUpdatesForm() {
 					autoComplete='email'
 					disabled={status === 'loading' || status === 'success'}
 				/>
-				<SubmitButton>
+				<SubmitButton
+					aria-label={status === 'loading' ? 'Suscribiendo…' : 'Suscribirme a las novedades'}>
 					{status === 'loading' ? (
 						<MSOIcon className='animate-spin'>progress_activity</MSOIcon>
 					) : (

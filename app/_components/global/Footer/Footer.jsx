@@ -30,12 +30,12 @@ export default function Footer() {
 
 				<div className='flex gap-4 text-lightgray flex-wrap'>
 					<Link
-						className='text-sm tracking-widest uppercase hover:text-white transition-all opacity-80 hover:opacity-100'
+						className='text-sm tracking-widest uppercase hover:text-white transition-all'
 						href='/sobre-nosotros/contacto'>
 						Contacto
 					</Link>
 					<a
-						className='text-sm tracking-widest uppercase hover:text-white transition-all opacity-80 hover:opacity-100'
+						className='text-sm tracking-widest uppercase hover:text-white transition-all'
 						href='https://assets.daliahbanda.com/documents/press/bio-oficial-2022.pdf'
 						target='_blank'>
 						Press Kit
@@ -50,10 +50,11 @@ export default function Footer() {
 				</p>
 				<div className='flex gap-4 text-primary-light flex-wrap items-center'>
 					<ShareButton />
-					<a href='mailto:daliahbanda@gmail.com' className='h-6'>
-						<MSOIcon
-							className='cursor-pointer hover:scale-110 transition-transform'
-							aria-label='Enviar correo'>
+					<a
+						href='mailto:daliahbanda@gmail.com'
+						className='h-6'
+						aria-label='Enviar correo a Daliah Banda'>
+						<MSOIcon className='cursor-pointer hover:scale-110 transition-transform'>
 							mail
 						</MSOIcon>
 					</a>

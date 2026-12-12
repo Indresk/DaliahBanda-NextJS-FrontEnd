@@ -13,7 +13,12 @@ const nextConfig: NextConfig = {
 			{
 				source: '/((?!_next|api|dashboard|login|.*\\..*).*)',
 				headers: [
+					// Navegador: siempre revalida (si no, el banner "en vivo" llega con un ciclo de retraso)
 					{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+					{
+						key: 'Cloudflare-CDN-Cache-Control',
+						value: 'public, max-age=60, stale-while-revalidate=600',
+					},
 				],
 			},
 		];

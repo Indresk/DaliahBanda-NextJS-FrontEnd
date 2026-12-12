@@ -135,7 +135,7 @@ export default async function Home() {
 						<Image
 							width={1366}
 							height={615}
-							sizes='(min-width: 768px) 22vw, 42vw'
+							sizes='(min-width: 1024px) calc(25vw - 138px), (min-width: 768px) calc(25vw - 70px), calc(50vw - 48px)'
 							className='col-start-1 row-start-2 row-span-2 h-full w-full object-cover aspect-square'
 							src='https://assets.daliahbanda.com/images/backstage/backstage-usb2-v1.jpg'
 							alt='Daliah Banda posando en los camerinos de la Universidad San Buenaventura en Bogotá.'
@@ -143,7 +143,7 @@ export default async function Home() {
 						<Image
 							width={1080}
 							height={1350}
-							sizes='(min-width: 768px) 22vw, 42vw'
+							sizes='(min-width: 1024px) calc(25vw - 138px), (min-width: 768px) calc(25vw - 70px), calc(50vw - 48px)'
 							className='col-start-1 row-start-5 row-span-2 h-full w-full object-cover aspect-square'
 							src='https://assets.daliahbanda.com/images/backstage/recording-silvia-1-v1.webp'
 							alt='Silvia, cantante de Daliah Banda durante la sesión de grabación de voces.'
@@ -151,7 +151,7 @@ export default async function Home() {
 						<Image
 							width={829}
 							height={545}
-							sizes='(min-width: 768px) 22vw, 42vw'
+							sizes='(min-width: 1024px) calc(25vw - 138px), (min-width: 768px) calc(25vw - 70px), calc(50vw - 48px)'
 							className='col-start-2 row-start-1 row-span-2 h-full w-full object-cover aspect-square'
 							src='https://assets.daliahbanda.com/images/live/cambridge/cambridge-p2p-v1.jpg'
 							alt='Silvia y Mike de Daliah Banda durante presentación en vivo en el colegio Cambridge en bogotá.'
@@ -159,7 +159,7 @@ export default async function Home() {
 						<Image
 							width={901}
 							height={1600}
-							sizes='(min-width: 768px) 22vw, 42vw'
+							sizes='(min-width: 1024px) calc(25vw - 138px), (min-width: 768px) calc(25vw - 70px), calc(50vw - 48px)'
 							className='col-start-2 row-start-4 row-span-2 h-full w-full object-cover aspect-square'
 							src='https://assets.daliahbanda.com/images/live/kaiju/kaiju-show-v1.jpeg'
 							alt='Daliah Banda durante presentación en vivo en el bar Kaiju en Bogotá.'

@@ -2,7 +2,9 @@ import Image, { getImageProps } from 'next/image';
 import Heading from '@/frontend/components/ui/Heading';
 
 const BRAND_LOGO = {
-	src: 'https://assets.daliahbanda.com/brand/logos/full/logo-daliah-vector-black-v1.webp',
+	// v2: webp estático. La v1 estaba exportada como animación de un cuadro y next/image no
+	// optimiza imágenes animadas (servía el original de 1200px para mostrarlo a 240px).
+	src: 'https://assets.daliahbanda.com/brand/logos/full/logo-daliah-vector-black-v2.webp',
 	width: 1200,
 	height: 619,
 	alt: 'Logo principal de Daliah Banda en blanco con fondo transparente',
@@ -15,7 +17,13 @@ const BRAND_LOGO = {
 //  title        texto del h1
 //  logo         true (logo completo de Daliah con el título encajado debajo), false (título como
 //               Heading display) o { src, width, height, alt } con otro logo
-export default function Hero({ image, mobileImage = image, alt, title, logo = true }) {
+export default function Hero({
+	image,
+	mobileImage = image,
+	alt,
+	title,
+	logo = true,
+}) {
 	const common = { alt, sizes: '100vw', preload: true, fetchPriority: 'high' };
 
 	const {
@@ -44,7 +52,7 @@ export default function Hero({ image, mobileImage = image, alt, title, logo = tr
 							/>
 							{title && (
 								<div className='[grid-area:1/1]'>
-									<h1 className='text-white uppercase text-[8px] md:text-[11px] pl-[90px] md:pl-[135px] pt-[57px] md:pt-[86px]'>
+									<h1 className='text-white uppercase text-[8px] md:text-[11px] pl-22.5 md:pl-33.75 pt-14.25 md:pt-21.5'>
 										{title}
 									</h1>
 								</div>
@@ -59,7 +67,11 @@ export default function Hero({ image, mobileImage = image, alt, title, logo = tr
 					)}
 				</div>
 				<picture className='[grid-area:1/1]'>
-					<source media='(min-width: 768px)' srcSet={desktop} sizes={desktopSizes} />
+					<source
+						media='(min-width: 768px)'
+						srcSet={desktop}
+						sizes={desktopSizes}
+					/>
 					<img
 						{...rest}
 						srcSet={mobile}
