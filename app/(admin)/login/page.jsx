@@ -35,7 +35,7 @@ export default async function Login({ searchParams }) {
 
 	return (
 		<div className='mx-auto w-full max-w-7xl px-5 pt-6 pb-14 md:px-14'>
-			<div className='grid min-h-[38.75rem] md:grid-cols-2'>
+			<div className='grid min-h-155 md:grid-cols-2'>
 				<figure className='relative min-h-90 overflow-hidden bg-darkgray'>
 					<Image
 						src={PHOTO.src}
@@ -61,7 +61,10 @@ export default async function Login({ searchParams }) {
 					{session?.user ? (
 						<SessionPanel user={session.user} />
 					) : (
-						<SignInPanel error={loginError(params.error)} callbackUrl={callbackUrl} />
+						<SignInPanel
+							error={loginError(params.error)}
+							callbackUrl={callbackUrl}
+						/>
 					)}
 				</section>
 			</div>
@@ -73,13 +76,19 @@ function SignInPanel({ error, callbackUrl }) {
 	return (
 		<>
 			<div className='flex flex-col gap-5'>
-				<Eyebrow onSurface>Acceso</Eyebrow>
-				<Heading id='login-title' as='h1' size='display' subtitle='Con tu cuenta de Google'>
-					Inicia <Highlight>sesión</Highlight>
-				</Heading>
+				<div>
+					<Eyebrow onSurface>Acceso</Eyebrow>
+					<Heading
+						id='login-title'
+						as='h1'
+						size='display'
+						subtitle='Con tu cuenta de Google'>
+						Inicia <Highlight>sesión</Highlight>
+					</Heading>
+				</div>
 				<p className='text-lg'>
-					Por ahora el acceso es solo con Google. Entra con la cuenta que ya usas, sin crear
-					otra contraseña.
+					Por ahora el acceso es solo con Google. Entra con la cuenta que ya
+					usas, sin crear otra contraseña.
 				</p>
 			</div>
 
@@ -101,7 +110,12 @@ function SignInPanel({ error, callbackUrl }) {
 			<div className='flex flex-col gap-3 border-t border-white/15 pt-6'>
 				<Eyebrow onSurface>¿No puedes ingresar?</Eyebrow>
 				<p>Pronto podrás registrarte como miembro de nuestra comunidad.</p>
-				<Button href='/sobre-nosotros/comunidad' variant='textLink' size='noPadding' rightArrow className='self-start text-primary-light'>
+				<Button
+					href='/sobre-nosotros/comunidad'
+					variant='textLink'
+					size='noPadding'
+					rightArrow
+					className='self-start text-primary-light'>
 					Conoce la comunidad
 				</Button>
 			</div>
@@ -115,10 +129,17 @@ function SessionPanel({ user }) {
 	return (
 		<>
 			<div className='flex flex-col gap-5'>
-				<Eyebrow onSurface>Acceso</Eyebrow>
-				<Heading id='login-title' as='h1' size='display' subtitle='Sesión iniciada'>
-					Hola, <Highlight>{user.name?.split(' ')[0] ?? 'de nuevo'}</Highlight>
-				</Heading>
+				<div>
+					<Eyebrow onSurface>Acceso</Eyebrow>
+					<Heading
+						id='login-title'
+						as='h1'
+						size='display'
+						subtitle='Sesión iniciada'>
+						Hola,{' '}
+						<Highlight>{user.name?.split(' ')[0] ?? 'de nuevo'}</Highlight>
+					</Heading>
+				</div>
 			</div>
 
 			<div className='flex items-center gap-4'>
