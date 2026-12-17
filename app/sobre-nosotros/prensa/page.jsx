@@ -13,9 +13,17 @@ import { pressMeta } from '@/frontend/seo/pages/about.meta';
 import { buildBreadcrumbSchema } from '@/frontend/seo/schema/breadcrumb';
 import { ALBUM_TYPE_LABELS } from '@/shared/constants';
 import { songPath, songReleaseDate } from '@/shared/utils/music';
-import { aboutCrumbs } from '../../_lib/breadcrumbs';
+import { aboutCrumbs } from '../_lib/breadcrumbs';
+import LockIcon from '@/frontend/assets/icons/LockIcon';
+import MSOIcon from '@/frontend/assets/icons/MSOIcon';
 import {
 	GUIDES,
+	getGuide,
+	guideNumber,
+	guidePath,
+	guideTitle,
+} from './_lib/guides';
+import {
 	LOGOS,
 	LONG_BIO,
 	ORGANIZER_FILES,
@@ -24,8 +32,11 @@ import {
 	QUICK_FACTS,
 	SHORT_BIO,
 } from './_lib/press';
+import PrintButton from '@/frontend/components/buttons/PrintButton';
 
 export const metadata = buildMetadata(pressMeta);
+
+const brandManual = getGuide('manual-de-marca');
 
 const ttl = 'font-headline font-bold uppercase tracking-tighter text-white';
 
@@ -66,24 +77,34 @@ export default async function Press() {
 			{/* INTRO */}
 			<section className='grid items-end gap-14 lg:grid-cols-5'>
 				<div className='flex flex-col gap-6 lg:col-span-3'>
-					<Eyebrow>Sala de prensa</Eyebrow>
-					<Heading
-						as='h1'
-						size='display'
-						subtitle='Material oficial para medios y organizadores'>
-						Prensa y <Highlight>medios</Highlight>
-					</Heading>
+					<div>
+						<Eyebrow>Press Kit</Eyebrow>
+						<Heading
+							as='h1'
+							size='display'
+							subtitle='Material oficial para medios y organizadores'>
+							Prensa y <Highlight>medios</Highlight>
+						</Heading>
+					</div>
 					<p className='max-w-2xl text-lg'>
 						Todo lo que necesitas para hablar de Daliah Banda: biografía, logos,
 						fotos en alta resolución, rider técnico y las guías de marca. Si
 						falta algo, escríbenos.
 					</p>
 					<div className='flex flex-wrap lg:flex-nowrap gap-4'>
-						<Button href='#kit' rightArrow fullWidth>
-							Descargar press kit
-						</Button>
-						<Button href='/sobre-nosotros/contacto' variant='outline' fullWidth>
-							Escribir a prensa
+						<PrintButton
+							label='Descargar press kit'
+							variant='primary'
+							size='md'
+							rightArrow
+							fullWidth
+							defaultIcon={false}></PrintButton>
+						<Button
+							href='/sobre-nosotros/contacto'
+							className='print:hidden'
+							variant='outline'
+							fullWidth>
+							Escribenos directamente
 						</Button>
 					</div>
 				</div>
@@ -113,7 +134,7 @@ export default async function Press() {
 						/>
 					)}
 				</div>
-				<div className='flex flex-wrap items-center justify-between gap-6 bg-primary p-8'>
+				<div className='flex flex-wrap items-center justify-between gap-6 bg-primary p-8 print:hidden'>
 					<div className='flex max-w-2xl flex-col gap-2'>
 						<p className={`${ttl} text-2xl`}>Press kit completo</p>
 						<p className='text-white'>
@@ -135,7 +156,7 @@ export default async function Press() {
 					<article className='flex flex-col gap-4 bg-darkgray p-6'>
 						<Eyebrow onSurface>Versión corta</Eyebrow>
 						<p>{SHORT_BIO}</p>
-						<div className='mt-auto'>
+						<div className='mt-auto print:hidden'>
 							<CopyTextButton text={SHORT_BIO} />
 						</div>
 					</article>
@@ -144,7 +165,7 @@ export default async function Press() {
 						{LONG_BIO.map((paragraph) => (
 							<p key={paragraph}>{paragraph}</p>
 						))}
-						<div className='mt-auto'>
+						<div className='mt-auto print:hidden'>
 							<CopyTextButton text={LONG_BIO.join('\n\n')} />
 						</div>
 					</article>
@@ -179,7 +200,7 @@ export default async function Press() {
 							variant='textLink'
 							rightArrow
 							size='noPadding'
-							className='mt-6 self-start'>
+							className='mt-6 self-start print:hidden'>
 							Conoce a los integrantes
 						</Button>
 					</div>
@@ -209,7 +230,7 @@ export default async function Press() {
 								{logo.title}
 							</Heading>
 							<p className='text-sm text-lightgray'>{logo.description}</p>
-							<div>
+							<div className='print:hidden'>
 								<Button
 									href={logo.src}
 									variant='secondary'
@@ -226,11 +247,11 @@ export default async function Press() {
 
 				<p className='text-sm text-lightgray'>
 					Antes de usarlos, revisa el{' '}
-					<a
-						href={PENDING_LINKS.brandManual}
+					<Link
+						href={guidePath(brandManual)}
 						className='text-primary-light hover:underline'>
-						Manual de marca
-					</a>
+						{guideTitle(brandManual)}
+					</Link>
 					: tamaños mínimos, área de protección y usos incorrectos.
 				</p>
 			</section>
@@ -241,14 +262,19 @@ export default async function Press() {
 					<Heading subtitle='Alta resolución · uso editorial con crédito'>
 						Fotos <Highlight>oficiales</Highlight>
 					</Heading>
-					<Button href='/galeria' variant='outline' size='sm' rightArrow>
+					<Button
+						href='/galeria'
+						className='print:hidden'
+						variant='outline'
+						size='sm'
+						rightArrow>
 						Ver galería completa
 					</Button>
 				</div>
 				<ul className='grid gap-4 sm:grid-cols-2 lg:grid-cols-3'>
 					{PHOTOS.map((photo) => (
 						<li key={photo.src}>
-							<Link href='/galeria' className='group flex flex-col gap-2'>
+							<Link href={photo.link} className='group flex flex-col gap-2'>
 								<div className='relative aspect-3/2 overflow-hidden'>
 									<Image
 										fill
@@ -258,8 +284,9 @@ export default async function Press() {
 										alt={photo.alt}
 									/>
 									<span className='absolute inset-0 flex items-end bg-linear-to-t from-black/80 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100'>
-										<span className='font-headline text-sm font-bold uppercase tracking-tighter text-white'>
-											Ver en la galería →
+										<span className='font-headline text-sm font-bold uppercase tracking-tighter text-white flex items-center gap-2'>
+											Ver en la galería
+											<MSOIcon className='text-base'>arrow_forward</MSOIcon>
 										</span>
 									</span>
 								</div>
@@ -273,7 +300,7 @@ export default async function Press() {
 			</section>
 
 			{/* ORGANIZADORES */}
-			<section className='flex flex-col gap-8'>
+			<section className='flex flex-col gap-8 print:hidden'>
 				<Heading subtitle='Para venues, festivales y producción'>
 					Para <Highlight>organizadores</Highlight>
 				</Heading>
@@ -300,27 +327,33 @@ export default async function Press() {
 			</section>
 
 			{/* GUÍAS DE MARCA */}
-			<section className='flex flex-col gap-8'>
+			<section className='flex flex-col gap-8 print:hidden'>
 				<Heading subtitle='Para crear piezas, textos y páginas con la identidad de Daliah'>
 					Guías de <Highlight>marca</Highlight>
 				</Heading>
 				<ul className='grid gap-4 md:grid-cols-3'>
-					{GUIDES.map((guide, index) => (
-						<li key={guide.title}>
-							<a
-								href={guide.href}
+					{GUIDES.map((guide) => (
+						<li key={guide.slug}>
+							<Link
+								href={guidePath(guide)}
 								className='group flex h-full flex-col gap-3 bg-darkgray p-6 transition-colors hover:bg-primary'>
-								<Eyebrow onSurface className='group-hover:text-white'>
-									{`Guía ${String(index + 1).padStart(2, '0')}`}
-								</Eyebrow>
-								<span className={`${ttl} text-2xl`}>{guide.title}</span>
+								<span className='flex items-center justify-between gap-4'>
+									<Eyebrow onSurface className='group-hover:text-white'>
+										{`Guía ${guideNumber(guide)}`}
+									</Eyebrow>
+									{guide.internal && (
+										<LockIcon label className='group-hover:text-white' />
+									)}
+								</span>
+								<span className={`${ttl} text-2xl`}>{guideTitle(guide)}</span>
 								<span className='text-sm text-lightgray group-hover:text-white'>
 									{guide.description}
 								</span>
-								<span className='mt-auto font-headline font-bold uppercase text-primary-light group-hover:text-white'>
-									Ver guía →
+								<span className='mt-auto font-headline font-bold uppercase text-primary-light group-hover:text-white flex items-center gap-2'>
+									Ver guía{' '}
+									<MSOIcon className='text-base'>arrow_forward</MSOIcon>
 								</span>
-							</a>
+							</Link>
 						</li>
 					))}
 				</ul>

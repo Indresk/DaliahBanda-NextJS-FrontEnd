@@ -1,0 +1,291 @@
+export const sections = [
+	{ id: 'maquetacion', label: 'Maquetación' },
+	{ id: 'botones-e-imagenes', label: 'Botones e imágenes' },
+	{ id: 'componentes', label: 'Componentes' },
+	{ id: 'textos', label: 'Textos en el sitio' },
+	{ id: 'accesibilidad-y-seo', label: 'Accesibilidad y SEO' },
+	{ id: 'checklist', label: 'Checklist' },
+];
+
+<PreCopy>
+	Reglas específicas para diseñar, maquetar y publicar en daliahbanda.com. La
+	identidad visual está en el [Manual de
+	marca](/sobre-nosotros/prensa/manual-de-marca) y la redacción en la [Guía de
+	estilo](/sobre-nosotros/prensa/guia-de-estilo); esta guía las aplica a la
+	página con el sistema de diseño *Daliah Banda*.
+</PreCopy>
+
+<Section id='maquetacion' n='01' title='Maquetación'>
+
+Toda página va dentro de `SiteRoot` (fondo negro, texto claro), se arma con los componentes del sistema y usa solo los tokens de marca; nada de colores ni medidas inventadas.
+
+### Retícula y espaciado
+
+<SpacingScale
+	steps={[
+		{
+			token: 'space-1',
+			px: 4,
+			use: 'Huecos mínimos: filas de tags, icono junto a texto',
+		},
+		{
+			token: 'space-2',
+			px: 8,
+			use: 'Dentro de filas (opciones de canción, listas de tags)',
+		},
+		{
+			token: 'space-4',
+			px: 16,
+			use: 'Separación por defecto entre elementos y en grillas (gap-4)',
+		},
+		{ token: 'space-6', px: 24, use: 'Relleno de tarjetas y paneles (p-6)' },
+		{
+			token: 'space-8',
+			px: 32,
+			use: 'Margen lateral de sección en móvil (px-8), huecos grandes (gap-8)',
+		},
+		{
+			token: 'space-14',
+			px: 56,
+			use: 'Relleno vertical de sección (py-14) y lateral desde tablet (md:px-14)',
+		},
+	]}
+/>
+
+- **Sección tipo:** `px-8 py-14 md:px-14`.
+- **Ancho del contenido:** `mx-auto max-w-7xl` (1.280 px). Texto corrido en `max-w-2xl`.
+- **Punto de quiebre principal:** 768 px (`md`). Por debajo, todo se apila en una columna y los títulos bajan de tamaño (display 36 px, sección 30 px).
+- **Radios:** 0 px en todo; 9999 px solo en controles de reproducción.
+
+### Superficies y capas
+
+<Grid min='xs'>
+	<Surface tone='page' title='1 · Página'>
+		Negro
+	</Surface>
+	<Surface tone='surface' title='2 · Tarjetas'>
+		Tarjetas, paneles, listas de canciones, tags, paginación: gris oscuro
+		#1E1E1E
+	</Surface>
+	<Surface tone='primary' title='3 · Destacados'>
+		Tarjetas destacadas y franjas de llamado a la acción: magenta #A3004C con
+		texto blanco y botón invertido (blanco)
+	</Surface>
+	<Surface tone='silver' title='4 · Banda diagonal'>
+		Plata #D8D8D8: solo detrás del título de la sección principal
+	</Surface>
+</Grid>
+
+### Colores de estado
+
+<Row>
+	<Tag tone='success'>Publicado</Tag>
+	<Tag tone='warning'>Borrador</Tag>
+	<Tag tone='danger'>Error</Tag>
+	<Tag tone='neutral'>Inactivo</Tag>
+	<Tag tone='live'>En vivo</Tag>
+</Row>
+
+Solo para mensajes y etiquetas de estado de la interfaz; nunca en piezas promocionales. Siempre van con una palabra o icono, nunca solo el color. Los valores exactos (OKLCH) están en el sistema de diseño; los HEX son aproximados.
+
+<TableStyle>
+
+| Estado      | Texto (≈ HEX) | Fondo (≈ HEX) | Ejemplo                                 |
+| ----------- | ------------- | ------------- | --------------------------------------- |
+| Éxito       | #00D492       | #004F3B       | Publicado, suscripción confirmada       |
+| Advertencia | #FFB900       | #7B3306       | Borrador, pendiente                     |
+| Error       | #FF6467       | #82181A       | Error en formulario, acción destructiva |
+| Neutro      | #E4E4E7       | #3F3F46       | Inactivo                                |
+
+</TableStyle>
+
+</Section>
+
+<Section id='botones-e-imagenes' n='02' title='Botones e imágenes'>
+
+### Botones
+
+<ButtonSpecimens>
+	<ButtonSpecimen variant='primary' label='Primario'>
+		Relleno magenta. La acción principal del bloque. Uno por bloque.
+	</ButtonSpecimen>
+	<ButtonSpecimen variant='secondary' label='Secundario'>
+		Borde magenta. Acción alternativa junto a un primario.
+	</ButtonSpecimen>
+	<ButtonSpecimen variant='outline' label='Outline'>
+		Borde gris. Varias acciones del mismo peso en fila (compartir en redes).
+		Tamaño xs o sm.
+	</ButtonSpecimen>
+	<ButtonSpecimen variant='surface' label='Superficie'>
+		Gris oscuro. Paginación.
+	</ButtonSpecimen>
+	<ButtonSpecimen variant='textLink' label='Enlace con flecha' rightArrow>
+		"Ver más" dentro de una sección. Sin relleno.
+	</ButtonSpecimen>
+	<ButtonSpecimen variant='ghost' label='Fantasma'>
+		Icono gris. Controles del reproductor, siempre con aria-label.
+	</ButtonSpecimen>
+	<ButtonSpecimen variant='invert' label='Invertido'>
+		Relleno blanco. Sobre áreas magenta; ocupa todo el ancho en tarjetas.
+	</ButtonSpecimen>
+</ButtonSpecimens>
+
+<Meta>
+
+El texto de botón va en mayúsculas (lo aplica el estilo). Un botón que lleva a otra página usa `href`; nunca se envuelve en otro enlace. Al pasar el cursor, el relleno entra desde la izquierda y la flecha se desplaza a la derecha.
+
+</Meta>
+
+### Imágenes
+
+- Siempre con ancho y alto declarados para evitar saltos de diseño; se cargan con fundido sobre gris oscuro (`FadeImage`).
+- Hero: 2700 × 1080 px en escritorio y una versión de 1280 × 960 px para móvil.
+- Cada componente define la proporción de su imagen; las más usadas son 1:1, 4:3, 16:9 y 3:1. La imagen se prepara en esa proporción en lugar de dejar que el recorte automático decida.
+- Formato WebP o JPG optimizado; máximo unos 300 KB por foto.
+
+</Section>
+
+<Section id='componentes' n='03' title='Componentes: cuándo usar cada uno'>
+
+Estos son los componentes que se reutilizan en cualquier página. Los que pertenecen a una sola sección del sitio se documentan en el sistema de diseño; antes de crear algo nuevo, se revisa si alguno ya resuelve el caso.
+
+<ComponentShowcase />
+
+<TableStyle strong={2}>
+
+| Necesito…                                     | Componente                                                             | Regla de uso                                                      |
+| --------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Un título                                     | `Heading` + `Highlight`                                                | Nunca títulos con estilos sueltos; una palabra resaltada          |
+| Una etiqueta sobre un título                  | `Eyebrow`                                                              | Categoría o fecha, no frases                                      |
+| Etiquetas de tema o estado                    | `Tag`, `TagList`                                                       | Temas en tono de marca; estados solo en interfaz                  |
+| La portada de una página                      | `Hero`                                                                 | Logotipo completo solo cuando la página es la portada de la banda |
+| Destacar el título principal                  | `DiagonalBand`                                                         | Una por página                                                    |
+| Un bloque destacado con llamado a la acción   | `FeatureCard`                                                          | Imagen, texto breve y un solo botón                               |
+| Una acción                                    | `Button`, `SubmitButton`                                               | Ver tabla de botones                                              |
+| Reproducir una canción desde cualquier página | `PlayButton`, `BigPlayButton`                                          | El reproductor aparece solo al cargar una pista                   |
+| Ubicar al usuario                             | `Breadcrumb`, `BreadcrumbTrail`, `BackLink`                            | En páginas de segundo nivel o más                                 |
+| Navegar listas largas                         | `Pagination`                                                           | —                                                                 |
+| Compartir                                     | `ShareButton` (menú del dispositivo), `CopyLinkButton` (copiar enlace) | No duplicar ambos en el mismo bloque                              |
+| Iconos                                        | `MSOIcon`                                                              | Ver "Iconos" abajo                                                |
+| Imágenes                                      | `FadeImage`                                                            | Siempre con texto alternativo y medidas                           |
+
+</TableStyle>
+
+La documentación técnica de cada componente (propiedades y ejemplos) está en el sistema de diseño _Daliah Banda_.
+
+<IconNote>
+
+**Iconos.** La fuente de iconos del sitio es un subconjunto de Material Symbols Outlined: solo incluye los iconos que el sitio usa. Si un diseño necesita uno que no está, se agrega primero al subconjunto; la lista vigente está en el sistema de diseño.
+
+</IconNote>
+
+</Section>
+
+<Section id='textos' n='04' title='Textos en el sitio'>
+
+El tono y la redacción vienen de la [Guía de estilo](/sobre-nosotros/prensa/guia-de-estilo). Aquí solo se agrega lo que el sitio necesita para que el texto encaje en los componentes.
+
+### Longitudes orientativas
+
+Son rangos de referencia, no límites estrictos: sirven para que los textos no desborden los bloques en móvil. Si un texto no cabe, se reescribe; no se reduce el tamaño de letra ni se ajusta el componente.
+
+<TableStyle>
+
+| Texto                            | Rango orientativo               | Nota                                            |
+| -------------------------------- | ------------------------------- | ----------------------------------------------- |
+| Título de página                 | 1–4 palabras                    | Frase nominal                                   |
+| Título de bloque                 | 2–5 palabras                    | Una palabra resaltada                           |
+| Subtítulo bajo un título         | 2–6 palabras                    | Dato o categoría, sin verbo                     |
+| Etiqueta sobre un título         | 1–3 palabras                    | Categoría · año                                 |
+| Frase de un álbum                | Hasta unas 8 palabras           | Con punto final                                 |
+| Descripción corta de una canción | 1 frase, unas 10–15 palabras    | De qué trata                                    |
+| Bio corta de integrante          | 1 frase, unas 5–12 palabras     | Humor propio                                    |
+| Rol de integrante                | 1–4 palabras                    | Instrumento(s)                                  |
+| Título de artículo               | Hasta unas 10 palabras          | Afirmación o pregunta                           |
+| Resumen de artículo              | 1–2 frases, unas 20–35 palabras | La idea principal                               |
+| Etiquetas por contenido          | 2–4                             | Reutilizar las existentes antes de crear nuevas |
+| Texto de botón                   | 1–4 palabras                    | Verbo o destino claro                           |
+| Texto alternativo de imagen      | Hasta unos 125 caracteres       | Quién, qué hace, dónde                          |
+
+</TableStyle>
+
+### Mensajes de la interfaz
+
+Los mensajes de la interfaz son claros y breves, sin chistes; dicen qué pasó y qué sigue.
+
+<Grid>
+	<Message tone='success' label='Confirmación' format='Qué pasó + qué sigue'>
+		Listo, ya estás en la lista. Te escribimos antes de cada lanzamiento.
+	</Message>
+	<Message
+		tone='danger'
+		label='Error'
+		format='Qué falló + cómo arreglarlo, sin culpar'>
+		Ese correo no parece válido. Revísalo e inténtalo de nuevo.
+	</Message>
+	<Message
+		tone='warning'
+		label='Cargando'
+		format='Gerundio + puntos suspensivos'>
+		Cargando…
+	</Message>
+	<Message tone='neutral' label='Vacío' format='Qué falta + a dónde ir'>
+		Aún no hay contenido con esta etiqueta. Vuelve a la lista completa.
+	</Message>
+	<Message
+		tone='brand'
+		label='Botón de solo icono'
+		format='aria-label: verbo en infinitivo'>
+		Reproducir, Siguiente, Compartir
+	</Message>
+</Grid>
+
+</Section>
+
+<Section id='accesibilidad-y-seo' n='05' title='Accesibilidad y SEO'>
+
+La web debe poder usarse con teclado, con lector de pantalla y en un celular con poca señal; y debe aparecer cuando alguien busca metalcore o pop emo punk en Bogotá.
+
+<Grid min='md'>
+
+<Panel title='Accesibilidad'>
+
+- **Contraste:** solo las combinaciones de color aprobadas en el [Manual de marca](/sobre-nosotros/prensa/manual-de-marca#color) (mínimo 4,5:1 para texto normal).
+- **Un solo `h1` por página** y títulos en orden (h2 → h3), sin saltar niveles.
+- **Texto alternativo** en toda imagen con contenido; las decorativas llevan `alt` vacío.
+- **Botones de solo icono** con `aria-label` en español.
+- **Foco visible** en enlaces y botones al navegar con teclado.
+- **Estados** con palabra o icono, no solo color.
+- **Movimiento:** los carruseles (integrantes, flyers) deben poder pausarse y respetar la preferencia de movimiento reducido del sistema.
+- **Enlaces** que digan a dónde llevan; nunca "aquí".
+
+</Panel>
+
+<Panel title='SEO'>
+
+- **Título de página (`<title>`):** ≤ 60 caracteres; tema + "Daliah Banda". _Intento Sobrevivir – Daliah Banda_
+- **`h1` del inicio:** nombre + género + ciudad. _Daliah Banda - Metalcore y Pop Emo Punk desde Bogotá_
+- **Meta descripción:** 140–160 caracteres, con llamada a la acción. _Escucha Intento Sobrevivir, el nuevo álbum de Daliah Banda, y descarga stems y partituras gratis._
+- **URL:** minúsculas, palabras con guion, sin tildes. `/discografia/intento-sobrevivir/si-podre`
+- **Palabras clave naturales:** metalcore Bogotá, pop emo punk Colombia, rock alternativo, banda bogotana. Usarlas en textos reales, no en listas.
+- **Imágenes:** nombre de archivo descriptivo + `alt`. `unal-show2-205-v1.jpg` · _"Silvia Berrio cantando en la Universidad Nacional"_
+
+</Panel>
+
+</Grid>
+
+</Section>
+
+<Section id='checklist' n='06' title='Checklist de publicación web'>
+
+- [ ] La página está dentro de `SiteRoot` y usa componentes del sistema.
+- [ ] Solo tokens de marca: ningún color o medida fuera del sistema.
+- [ ] Un botón principal por bloque y textos de botón que dicen qué pasa.
+- [ ] La banda diagonal aparece una sola vez.
+- [ ] Todas las imágenes tienen `alt`, medidas y peso optimizado.
+- [ ] Un solo `h1` y títulos en orden.
+- [ ] Botones de solo icono con `aria-label`.
+- [ ] Título de página, meta descripción y URL siguen la tabla de SEO.
+- [ ] Se revisó en móvil (menos de 768 px) y en escritorio.
+
+</Section>

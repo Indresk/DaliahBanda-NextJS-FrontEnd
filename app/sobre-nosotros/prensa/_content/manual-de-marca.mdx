@@ -1,0 +1,299 @@
+export const sections = [
+	{ id: 'introduccion', label: 'Introducción' },
+	{ id: 'logotipo', label: 'Logotipo' },
+	{ id: 'color', label: 'Color' },
+	{ id: 'tipografia', label: 'Tipografía' },
+	{ id: 'elementos-graficos', label: 'Elementos gráficos' },
+	{ id: 'que-no-hacer', label: 'Qué no hacer' },
+	{ id: 'checklist', label: 'Checklist' },
+];
+
+export const palette = [
+	{ name: 'Negro', hex: '#000000', rgb: '0 · 0 · 0', cmyk: '60 · 40 · 40 · 100 (negro enriquecido en áreas grandes)', pantone: 'Black 6 C', role: 'Fondo de todas las piezas', ink: 'white' },
+	{ name: 'Blanco', hex: '#FFFFFF', rgb: '255 · 255 · 255', cmyk: 'Sin tinta (papel) o blanco de serigrafía', role: 'Texto e iconos sobre negro, gris oscuro y magenta', ink: 'black' },
+	{ name: 'Gris oscuro', hex: '#1E1E1E', rgb: '30 · 30 · 30', cmyk: '0 · 0 · 0 · 88', pantone: 'Neutral Black C', role: 'Bloques que se separan del fondo negro: recuadros, paneles, etiquetas', ink: 'white' },
+	{ name: 'Gris claro', hex: '#7D7D7D', rgb: '125 · 125 · 125', cmyk: '0 · 0 · 0 · 51', pantone: 'Cool Gray 9 C', role: 'Texto secundario (fechas, créditos, subtítulos) y líneas divisorias', ink: 'black' },
+	{ name: 'Plata', hex: '#D8D8D8', rgb: '216 · 216 · 216', cmyk: '0 · 0 · 0 · 15', pantone: 'Cool Gray 2 C', role: 'Fondo de la banda diagonal (ver abajo)', ink: 'black' },
+	{ name: 'Magenta', hex: '#A3004C', rgb: '163 · 0 · 76', cmyk: '0 · 100 · 53 · 36', pantone: '220 C', role: 'Áreas grandes: bloques de color, botones, franjas, fondos de tarjetas', ink: 'white' },
+	{ name: 'Magenta claro', hex: '#E8026C', rgb: '232 · 2 · 108', cmyk: '0 · 99 · 53 · 9', pantone: '213 C', role: 'Acentos pequeños sobre negro: palabra resaltada, iconos, etiquetas, enlaces', ink: 'black' },
+	{ name: 'Rosa', hex: '#F6339A', rgb: '246 · 51 · 154', cmyk: '0 · 79 · 37 · 4', pantone: '212 C', role: 'Texto pequeño sobre gris oscuro y énfasis dentro de un párrafo', ink: 'black' },
+];
+
+<Section id='introduccion' n='01' title='Introducción'>
+
+Daliah Banda se ve oscura, cruda y con un solo acento de color: magenta sobre negro, esquinas rectas y fotografía real de la banda. Este manual explica cómo aplicar el logotipo, los colores, las tipografías y los elementos gráficos para que todo lo que sale de la banda (web, redes, flyers, merch) se reconozca a primera vista.
+
+**Quiénes somos.** Banda de metalcore, pop emo punk y rock alternativo de Bogotá.
+
+**Personalidad visual en cuatro ideas:**
+
+<Cards>
+	<Card title='Oscura'>El fondo es negro. No existe una versión clara de la marca.</Card>
+	<Card title='Directa'>Esquinas rectas, titulares en mayúsculas, nada decorativo que no cumpla una función.</Card>
+	<Card title='Un solo grito de color'>El magenta es el único acento; se usa poco para que pese.</Card>
+	<Card title='Real'>Fotos propias de shows, ensayos y grabaciones; nunca bancos de imágenes.</Card>
+</Cards>
+
+**Cómo usar este manual.** Cada sección dice qué hacer, con qué valores exactos y qué evitar. Las reglas de redacción y tono están en la [Guía de estilo](/sobre-nosotros/prensa/guia-de-estilo).
+
+</Section>
+
+<Section id='logotipo' n='02' title='Logotipo'>
+
+La marca tiene dos piezas: el emblema "D" y el logotipo completo "D'aliah". Ambas son arte a una sola tinta: negro sobre fondos claros y blanco sobre fondos oscuros. Nunca llevan color.
+
+### Versiones
+
+<LogoCards>
+	<LogoCard logo='emblema' title='Emblema "D"' minimum='24 px de ancho en pantalla · 10 mm de ancho impreso'>
+		Piezas pequeñas o donde la marca firma pero no protagoniza: fotos de perfil, íconos de app, stickers, pines, esquinas de posts, cierres de video, etiquetas de merch.
+	</LogoCard>
+	<LogoCard logo='completo' title={`Logotipo completo "D'aliah"`} minimum='160 px de ancho en pantalla · 30 mm de ancho impreso'>
+		Piezas donde la banda es protagonista: portadas de álbum, flyers, afiches, pancartas, camisetas, portada de una página.
+	</LogoCard>
+</LogoCards>
+
+Ambos archivos son vectoriales: se escalan a cualquier tamaño sin perder calidad. Para imprenta, gran formato, bordado o serigrafía, siempre se entrega el SVG (o un PDF exportado desde él), nunca una captura o un PNG. En bordado y en materiales con textura (tela gruesa, madera, cuero) conviene subir los mínimos al doble.
+
+El logotipo completo aparece una sola vez por pieza y en grande. Si la pieza ya lo lleva, no se repite el emblema al lado.
+
+### Color del logo según el fondo
+
+| Fondo | Versión |
+| --- | --- |
+| Negro o gris oscuro | Blanca |
+| Foto oscura, o foto con un degradado negro bajo el logo | Blanca |
+| Magenta #A3004C | Blanca (preferiblemente el emblema) |
+| Plata #D8D8D8, blanco o papel claro | Negra (original) |
+| Foto clara o con mucho detalle detrás del logo | Ninguna: oscurecer la zona con un degradado negro o mover el logo |
+
+Los archivos oficiales vienen en negro; la versión blanca es el mismo archivo invertido.
+
+### Área de protección
+
+Alrededor del logo queda un espacio libre por los cuatro lados en el que no entra ningún texto, borde, corte de página ni otro logo (patrocinadores, venues, festivales).
+
+| Pieza | Espacio libre mínimo (X) |
+| --- | --- |
+| Emblema "D" | La mitad del ancho del emblema |
+| Logotipo completo "D'aliah" | La altura de la "D" inicial del logotipo |
+
+Como el espacio se mide con el propio logo, crece y se reduce con él. En impresos nunca es menor a 5 mm, y en piezas con corte (stickers, pines, etiquetas) el logo queda además a 3 mm o más de la línea de corte.
+
+### Ubicación
+
+- El logo se alinea con los márgenes de la pieza, preferiblemente en una esquina o en la base; no flota en el centro de la composición salvo en portadas donde es el único elemento.
+- No se pone sobre caras ni sobre el punto de interés de la foto.
+- Con logos de terceros (afiches de festival, patrocinios), el de Daliah va a la misma altura visual que los demás y con su área de protección.
+
+*Ejemplo:* en la portada del sitio web, el logotipo completo va abajo a la izquierda, sobre una foto en vivo oscurecida con un degradado negro.
+
+</Section>
+
+<Section id='color' n='03' title='Color'>
+
+La paleta es negro, grises, un plata y tres tonos de magenta. Cada magenta tiene un trabajo distinto según el tamaño del elemento y el fondo. La marca vive sobre fondos oscuros.
+
+### Paleta principal
+
+<ColorSwatches colors={palette} />
+
+Los valores CMYK son conversiones de referencia: antes de un tiraje o de producir merch, validar con una prueba de color. Los Pantone son los tonos de la guía Solid Coated más cercanos a cada color; en papel sin estucar se usa el mismo número en versión U. En ambos casos, comparar con la guía física antes de aprobar.
+
+### Plata: el color de la banda diagonal
+
+El plata es el único fondo claro de la marca y existe solo para la banda diagonal que destaca un título.
+
+<DiagonalSample />
+
+| Dato | Valor |
+| --- | --- |
+| HEX / RGB | #D8D8D8 · 216 · 216 · 216 |
+| CMYK (referencia) | 0 · 0 · 0 · 15 |
+| Pantone (referencia) | Cool Gray 2 C |
+| Forma | Franja que cruza todo el ancho de la pieza, detrás del título, siempre visiblemente inclinada; el ángulo se ajusta a la composición |
+| Texto encima | Negro #000000 (contraste 14,7:1) |
+| Palabra resaltada encima | Magenta #A3004C (5,5:1); nunca magenta claro ni rosa |
+| Frecuencia | Una banda por pieza |
+
+No se usa como fondo general, de recuadros ni de botones, ni lleva texto blanco encima.
+
+### Qué magenta usar
+
+"Pequeño" significa texto de menos de 24 px en pantalla o de menos de 18 pt impreso.
+
+| Elemento | Sobre negro | Sobre gris oscuro | Sobre plata o blanco |
+| --- | --- | --- | --- |
+| Bloque de color, botón, franja | Magenta #A3004C | Magenta #A3004C | — |
+| Palabra resaltada en un título | Magenta claro #E8026C | Magenta claro (solo títulos grandes) | Magenta #A3004C |
+| Texto pequeño, etiqueta | Magenta claro #E8026C | Rosa #F6339A | — |
+| Iconos | Magenta claro #E8026C | Magenta claro #E8026C | — |
+
+### Contrastes
+
+| Combinación | Contraste | Uso permitido |
+| --- | --- | --- |
+| Negro sobre plata | 14,7:1 | Cualquier tamaño |
+| Blanco sobre magenta #A3004C | 7,9:1 | Cualquier tamaño |
+| Magenta #A3004C sobre plata | 5,5:1 | Cualquier tamaño |
+| Magenta claro #E8026C sobre negro | 4,7:1 | Cualquier tamaño |
+| Rosa #F6339A sobre gris oscuro | 4,7:1 | Cualquier tamaño |
+| Gris claro sobre negro | 5,1:1 | Texto secundario, no muy pequeño |
+| Magenta claro sobre gris oscuro | 3,7:1 | Solo texto grande e iconos |
+| Gris claro sobre gris oscuro | 4,0:1 | Solo texto grande o líneas |
+| Magenta #A3004C sobre negro | 2,7:1 | **Nunca** para texto ni iconos |
+
+### Proporción
+
+<ColorProportion />
+
+Como referencia para cualquier pieza: el negro domina (alrededor del 70 %), el gris oscuro y las fotos arman la estructura (20 %) y el magenta no pasa del 10 %. Si una pieza se ve "rosada", sobra magenta.
+
+</Section>
+
+<Section id='tipografia' n='04' title='Tipografía'>
+
+Dos familias y nada más: Space Grotesk grita (títulos, etiquetas, llamados a la acción) y Manrope cuenta (todo el texto corrido). Ambas son gratuitas y se descargan de Google Fonts.
+
+### Familias
+
+<TypeSpecimens />
+
+| Familia | Para qué | Pesos que se usan | Licencia |
+| --- | --- | --- | --- |
+| **Space Grotesk** | Títulos, subtítulos, etiquetas, fechas destacadas, llamados a la acción | Bold (700) en títulos y llamados · Regular (400) en subtítulos y etiquetas | Libre (OFL) |
+| **Manrope** | Párrafos, descripciones, créditos, letra pequeña | Regular (400) en texto · Bold (700) para énfasis | Libre (OFL) |
+
+Donde no se pueda instalar la fuente (un correo, un documento compartido), se usa la sans-serif del sistema. Nunca se sustituye por Arial Black, Impact ni fuentes "metaleras" decorativas.
+
+### Jerarquía
+
+La jerarquía es una escala relativa al tamaño del texto corrido (1×). Se elige el tamaño base que pida el formato y se multiplica.
+
+| Nivel | Familia y peso | Escala | Ejemplo | Para qué |
+| --- | --- | --- | --- | --- |
+| Titular | Space Grotesk Bold, mayúsculas | 3,75× | MANIFIESTOS | El título principal de la pieza |
+| Título de bloque | Space Grotesk Bold, mayúsculas | 3× | TRAYECTORIA Y PRESENTACIONES | Encabeza un bloque o sección |
+| Título | Space Grotesk Bold, mayúsculas | 1,5× | INTENTO SOBREVIVIR | Nombre de una canción, integrante o evento |
+| Título pequeño | Space Grotesk Bold, mayúsculas | 1,125× | TE PUEDE INTERESAR | Listas cortas, recuadros |
+| Subtítulo | Space Grotesk Regular, mayúsculas, gris claro | 0,875× | FORMACIÓN ACTUAL | Línea bajo un título |
+| Etiqueta | Space Grotesk Regular, mayúsculas, magenta claro | 0,75× | ÁLBUM · 2026 | Categoría o fecha sobre un título |
+| Texto destacado | Manrope Regular | 1,125× | Una canción que retrata… | Entradilla, primer párrafo |
+| Texto | Manrope Regular | 1× | Somos una agrupación… | Texto corrido |
+| Nota | Manrope Regular | 0,75–0,875× | 2 de noviembre de 2026 | Créditos, fechas, letra pequeña |
+
+| Medio | Texto (1×) | Titular resultante |
+| --- | --- | --- |
+| Pantalla (web, redes) | 16 px | 60 px |
+| Flyer carta o A5 | 10 pt | ≈ 38 pt |
+| Afiche 50 × 70 cm | 18 pt | ≈ 68 pt (puede crecer más si es el único mensaje) |
+
+En formatos muy grandes (pancartas, fondos de tarima) el titular puede superar la escala; lo que no cambia es la relación entre los niveles inferiores.
+
+### Reglas
+
+- **Todos los títulos van en MAYÚSCULAS**, en Space Grotesk Bold y con espaciado entre letras apretado (−5 %, o −50 en programas de diseño).
+- **Una sola palabra resaltada por título**, en magenta. Es la palabra que carga el sentido: "Trayectoria y **presentaciones**", "**Integrantes** de la banda".
+- El texto corrido nunca va en mayúsculas ni en Space Grotesk.
+- El énfasis dentro de un párrafo va en Manrope Bold y en rosa; como máximo una idea por párrafo.
+- Líneas de texto corrido de máximo unos 70 caracteres.
+- Alineación a la izquierda. Texto centrado solo en titulares cortos de portadas o pancartas; nunca justificado.
+- Sin cursivas decorativas ni subrayados (salvo enlaces en medios digitales).
+
+</Section>
+
+<Section id='elementos-graficos' n='05' title='Elementos gráficos'>
+
+Seis recursos hacen que una pieza se vea Daliah aunque no tenga logo: esquinas rectas, la banda diagonal plateada, la palabra en magenta, el degradado negro sobre foto, los iconos lineales y la fotografía propia.
+
+### Esquinas rectas
+
+Todo es cuadrado: bloques de color, recuadros, marcos de foto, botones y etiquetas. La única forma redonda es el círculo del botón de reproducir (play), que se usa cuando la pieza invita a escuchar.
+
+### Banda diagonal
+
+Franja plata (#D8D8D8) inclinada que cruza todo el ancho detrás del título de una pieza o de un bloque. El título va en negro con la palabra clave en magenta #A3004C. Se usa como máximo una vez por pieza. Funciona en afiches, pancartas, portadas de video y encabezados de página. El ángulo no es fijo: se elige según la pieza, siempre que la inclinación se note a simple vista y no parezca un error de alineación.
+
+### Palabra resaltada
+
+En cada título, una palabra va en magenta claro (sobre negro) o en magenta (sobre plata). Es el recurso de marca más repetido y funciona en cualquier medio: flyers, posts, pancartas, camisetas.
+
+### Degradado sobre foto
+
+Cuando un texto o el logo van sobre una foto, un degradado negro sube desde un borde (normalmente el inferior izquierdo) para que se lean en blanco. El degradado va de negro opaco a transparente; nunca de color.
+
+### Movimiento
+
+Para animaciones, videos, historias y la web: movimientos cortos y en una sola dirección, con entradas que avanzan de izquierda a derecha. Nada de rebotes, giros ni efectos de brillo.
+
+### Iconografía
+
+<IconSample />
+
+Iconos lineales y sin relleno, de la familia Material Symbols Outlined (gratuita, de Google). Van en blanco o en magenta claro y del mismo alto que el texto que acompañan. No se mezclan con iconos de otros estilos (rellenos, 3D o dibujados a mano).
+
+### Fotografía
+
+- **Solo fotos propias**: shows en vivo, backstage, ensayos, sesiones de grabación y retratos de integrantes.
+- **Estética**: luz de escenario, contraste alto, sombras profundas, movimiento y sudor reales. Mejor una foto con grano que una pose de estudio.
+- **Tratamiento**: a sangre o con esquinas rectas, sin marcos, bordes redondeados ni sombras. Se puede oscurecer o pasar a blanco y negro; no se colorean ni se les aplican filtros de color.
+- **Encuadre**: el que pida el formato (cuadrado para portadas y posts, vertical para historias y afiches, horizontal para pancartas y video), cuidando que caras e instrumentos no queden cortados por el texto o el logo.
+- **Calidad**: para impresos, mínimo 300 ppp al tamaño final; en pancartas grandes, 100–150 ppp.
+
+</Section>
+
+<Section id='que-no-hacer' n='06' title='Qué no hacer'>
+
+Estos son los errores que más rompen la marca. Si una pieza cae en alguno, se corrige antes de publicar.
+
+### Logotipo
+
+| No | Por qué | En su lugar |
+| --- | --- | --- |
+| Pintar el logo de magenta, degradado o cualquier color | La marca es a una tinta; el color lo pone el entorno | Blanco sobre oscuro, negro sobre claro |
+| Estirar, comprimir, rotar o inclinar el logo | Deforma el trazo de la "D" | Escalar siempre proporcionalmente |
+| Añadir sombras, contornos, brillos o efectos 3D | Ensucian una marca pensada plana | Logo limpio; el contraste lo da el fondo o el degradado |
+| Poner el logo negro sobre negro o blanco sobre plata | Desaparece | Revisar la tabla "Color del logo según el fondo" |
+| Usar el logotipo completo "D'aliah" en tamaños pequeños: fotos de perfil, stickers, esquinas de posts | Por debajo de 160 px o 30 mm no se lee | Usar el emblema "D" |
+| Redibujar el logo, cambiarle la tipografía o escribir "Daliah" con una fuente como si fuera el logo | Crea una marca paralela | Usar solo los archivos oficiales |
+| Meter el logo dentro de un círculo, un cuadro de color o un marco | Compite con el emblema | Logo directo sobre el fondo |
+
+### Color
+
+| No | Por qué | En su lugar |
+| --- | --- | --- |
+| Texto pequeño o iconos en magenta #A3004C sobre negro | Contraste 2,7:1: ilegible | Magenta claro #E8026C |
+| Fondos blancos o claros en páginas o piezas | La marca es oscura | Negro o foto oscura |
+| Usar rosas, rojos o morados "parecidos" (los que trae Canva u otra herramienta por defecto) | Rompen la consistencia del magenta | Solo los tres magentas de la paleta |
+| Más de una palabra resaltada por título, o párrafos completos en magenta | El acento deja de ser acento | Una palabra por título |
+| Degradados entre magentas o con otros colores | No forman parte de la marca | Colores planos; el único degradado es el negro sobre foto |
+
+### Tipografía y forma
+
+| No | Por qué | En su lugar |
+| --- | --- | --- |
+| Fuentes "metaleras" góticas, de terror o con texturas | Cliché que no es la voz de la banda | Space Grotesk |
+| Títulos en minúscula o en Manrope | Pierden la fuerza de la marca | Space Grotesk bold en mayúsculas |
+| Párrafos completos en mayúsculas | Cansan y dificultan la lectura | Manrope en caja normal |
+| Esquinas redondeadas en bloques, botones o fotos | La marca es recta | Esquinas rectas; solo el botón de play es circular |
+| Sombras paralelas, biseles o efectos de vidrio | Ruido visual | Planos de color y fotos |
+| Fotos de banco de imágenes o generadas con IA que parezcan de la banda | La marca es real | Fotos propias |
+| Usar la banda diagonal más de una vez por pieza | Pierde impacto | Reservarla para el título principal |
+
+</Section>
+
+<Section id='checklist' n='07' title='Checklist antes de publicar una pieza'>
+
+- [ ] El fondo es negro, gris oscuro o una foto oscura.
+- [ ] El logo es el archivo oficial, en blanco sobre oscuro (o negro sobre claro), sin efectos y con su área de protección.
+- [ ] El logotipo completo aparece una sola vez, en piezas protagonistas y por encima de su tamaño mínimo; en lo demás va el emblema "D".
+- [ ] Los títulos están en Space Grotesk Bold, mayúsculas, con una sola palabra en magenta.
+- [ ] El texto corrido está en Manrope, en caja normal y alineado a la izquierda.
+- [ ] El magenta #A3004C solo está en áreas grandes; los acentos pequeños usan #E8026C o #F6339A.
+- [ ] Todas las esquinas son rectas.
+- [ ] Las fotos son de la banda y tienen la resolución que pide el formato.
+- [ ] Impresos: archivo en CMYK, fotos a 300 ppp, 3 mm de sangrado y textos a más de 5 mm del corte.
+
+Los tamaños mínimos, el área de protección y las equivalencias CMYK y Pantone siguen las prácticas habituales de imprenta. Antes de un tiraje grande o de producir merch, pedir una prueba de color.
+
+</Section>

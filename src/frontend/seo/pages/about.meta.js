@@ -34,8 +34,17 @@ export const pressMeta = {
 	title: 'Prensa y medios',
 	description:
 		'Sala de prensa de Daliah Banda: biografía, logos oficiales, fotos, rider técnico y guías de marca para medios y organizadores.',
-	path: '/sobre-nosotros/contacto/prensa',
+	path: '/sobre-nosotros/prensa',
 };
+
+// Guías de marca de Prensa: { title, lead, path } ya resueltos por la página. Las internas
+// (solo con sesión) no se indexan.
+export const guideMeta = ({ title, lead, path, internal = false }) => ({
+	title,
+	description: lead,
+	path,
+	indexable: !internal,
+});
 
 export const comunityMeta = {
 	title: 'Nuestra Comunidad',

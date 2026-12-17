@@ -12,7 +12,7 @@ export default async function Header() {
 	const { isLive } = await getLiveStatus();
 
 	return (
-		<header className='main-header bg-black z-30'>
+		<header className='main-header bg-black z-30 print:hidden'>
 			{isLive && <LiveBanner />}
 
 			<section className='px-4 sm:px-6 lg:px-10 relative py-6'>

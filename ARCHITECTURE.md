@@ -58,6 +58,10 @@ src/
   (`ENCRYPTION_PURPOSES`) y deriva su propia clave. Un uso nuevo = un propósito nuevo.
 - **Roles**: el proxy filtra con el rol del token; páginas y acciones vuelven a comprobarlo
   contra la base de datos (`requirePageRole` / `requireRole` / `guardedRequest`).
+  Las rutas protegidas están en `PROTECTED_PATHS` (`middlewares/auth.middleware.js`) y además en
+  el `matcher` de `proxy.js`. Sin sesión, el proxy manda a `/login?callbackUrl=<ruta>`, y el login
+  vuelve ahí después (`localPath` descarta destinos externos). Excepción: la Guía web es estática
+  y solo la protege el proxy.
 - **Caché del estado en vivo**: se lee con `getLiveStatus()` y solo se invalida con
   `invalidateLiveStatus()` (ambos en `services/liveStatus.cache.js`).
 - **Imágenes públicas**: se usa `ui/FadeImage` (misma API que `next/image`) en vez de `next/image`: fondo oscuro mientras
@@ -172,9 +176,24 @@ Sección pública `/manifiestos` (landing y listado paginado), `/manifiestos/pag
   en `/dashboard/lineup`, con export y `pnpm db:seed:lineup`. En `/sobre-nosotros/integrantes` se ve como gráfico
   (`LineupChart`: una fila por persona, barras por rol, líneas de lanzamientos; los cálculos están en
   `app/sobre-nosotros/_lib/timeline.js`) y como lista, en pestañas (`ui/Tabs`, ambos paneles en el HTML).
-- `/sobre-nosotros/contacto/prensa` (sala de prensa): biografía, logos, fotos (enlazan a `/galeria`), formación
+- `/sobre-nosotros/prensa` (sala de prensa): biografía, logos, fotos (enlazan a `/galeria`), formación
   activa y último lanzamiento (la canción destacada). El contenido fijo y los enlaces pendientes (`PENDING_LINKS`:
-  press kit, rider, stage plot y guías de marca) están en `prensa/_lib/press.js`.
+  press kit, rider y stage plot) están en `prensa/_lib/press.js`.
+- **Guías de marca** (`/sobre-nosotros/prensa/[guia]`: manual de marca, guía de estilo y guía web) en
+  MDX con `@next/mdx` + `remark-gfm` (tablas y listas de tareas; con Turbopack el plugin va por nombre en
+  `next.config.ts`). El registro está en `prensa/_lib/guides.js` (`GUIDES`: slug, título, fecha y
+  `load()` del `.mdx`); de ahí salen las rutas estáticas, metadatos, migas, sitemap y tarjetas de
+  Prensa. El contenido vive en `prensa/_content/*.mdx` y cada archivo exporta `sections` (índice
+  lateral) junto a los bloques `<Section id n title>`. Los componentes (`prensa/_components/guides`) se
+  pasan por la prop `components`, no por el `mdx-components.jsx` raíz, que queda vacío para no dar
+  estilos globales. Guía nueva: su `.mdx` + una entrada en `GUIDES` (la carpeta
+  `@breadcrumb/prensa/[guia]` ya la cubre).
+  `internal: true` en `GUIDES` (hoy solo la Guía web): solo para admin y member (añádela también a
+  `PROTECTED_PATHS` y al matcher), con noindex, fuera del sitemap y con candado (`assets/icons/LockIcon`) en
+  sus enlaces.
+- **PDF de una página** = `buttons/PrintButton` (`window.print()`). Lo que no debe salir en el
+  papel lleva `print:hidden` (ya lo llevan header, footer, migas, reproductor y el propio botón), y
+  `globals.css` mantiene los colores al imprimir.
 - Copiar al portapapeles: `buttons/CopyLinkButton` (enlace; completa rutas internas con el dominio) y
   `buttons/CopyTextButton` (texto tal cual), ambos sobre `useCopyLink` (`copy` / `copyText`).
 - **Migas de pan** con rutas paralelas: `app/discografia/@breadcrumb` y `app/sobre-nosotros/@breadcrumb`

@@ -12,16 +12,26 @@ import { internalRequestWrapper } from '../utils/internalRequestWrapper';
 import AllowedEmailsService from '../services/allowedEmails.service';
 import { publicUrl } from '../utils/publicUrl';
 
+// Rutas solo para DASHBOARD_ROLES (la ruta y todo lo que cuelga de ella). Cada una debe estar
+// también en el `matcher` de proxy.js, o el proxy no llega a ejecutarse en ella.
+const PROTECTED_PATHS = ['/dashboard', '/sobre-nosotros/prensa/guia-web'];
+
+const isProtected = (pathname) =>
+	PROTECTED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+
 export default function authMiddleware(middleware) {
 	return async (request, event) => {
 		const { pathname } = request.nextUrl;
-		if (!pathname.startsWith('/dashboard')) {
+		if (!isProtected(pathname)) {
 			return NextResponse.next();
 		}
 
 		const session = request.auth;
 		if (!session?.user) {
-			return NextResponse.redirect(publicUrl('/login', request));
+			// Tras iniciar sesión vuelve a la página que pidió (ver app/(admin)/login)
+			const login = publicUrl('/login', request);
+			login.searchParams.set('callbackUrl', pathname);
+			return NextResponse.redirect(login);
 		}
 
 		if (!DASHBOARD_ROLES.includes(session.user.role)) {

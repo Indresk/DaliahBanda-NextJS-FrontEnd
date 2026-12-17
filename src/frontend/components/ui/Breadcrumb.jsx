@@ -6,7 +6,7 @@ export default function Breadcrumb({ items }) {
 	return (
 		<nav
 			aria-label='Ruta de navegación'
-			className='px-1  h-full w-7.5 border-r-black dark:border-r-white border-r'>
+			className='px-1 h-full w-7.5 border-r-black dark:border-r-white border-r print:hidden'>
 			<div className='py-2 sticky top-0'>
 				<ol className='flex [writing-mode:vertical-rl] items-center gap-x-2 text-sm whitespace-nowrap'>
 					{items.map((item, index) => {

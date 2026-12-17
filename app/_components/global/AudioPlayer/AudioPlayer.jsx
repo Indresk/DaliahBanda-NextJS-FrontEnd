@@ -69,7 +69,7 @@ export default function AudioPlayer() {
 			{hasTrack && (
 				<section
 					aria-label='Reproductor de audio'
-					className={`fixed bottom-0 z-40 w-full ${visible ? '' : 'translate-y-full'} border-t border-primary bg-darkgray/95 text-white backdrop-blur transition-transform ease-in-out duration-300`}>
+					className={`fixed bottom-0 z-40 w-full print:hidden ${visible ? '' : 'translate-y-full'} border-t border-primary bg-darkgray/95 text-white backdrop-blur transition-transform ease-in-out duration-300`}>
 					<VisibilityToggle
 						visible={visible}
 						onToggle={() => setVisible((v) => !v)}

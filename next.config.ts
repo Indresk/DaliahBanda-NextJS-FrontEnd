@@ -1,3 +1,4 @@
+import createMDX from '@next/mdx';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -25,4 +26,9 @@ const nextConfig: NextConfig = {
 	},
 };
 
-export default nextConfig;
+// MDX para contenido largo (guías de marca). Con Turbopack los plugins van por nombre (string).
+const withMDX = createMDX({
+	options: { remarkPlugins: ['remark-gfm'] },
+});
+
+export default withMDX(nextConfig);

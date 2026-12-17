@@ -6,6 +6,7 @@ import { getArticleTags, getArticlesIndex } from '@/back/services/articles.cache
 import { getActiveMembers } from '@/back/services/members.cache';
 import { getAlbums, getSongs } from '@/back/services/music.cache';
 import { SITE } from '@/frontend/seo/site';
+import { PUBLIC_GUIDES, guidePath } from './sobre-nosotros/prensa/_lib/guides';
 
 export default async function sitemap() {
 	// Páginas de la galería que salen de la base de datos (eventos con fotos y integrantes)
@@ -90,10 +91,16 @@ export default async function sitemap() {
 			priority: 0.5,
 		})),
 		{
-			url: `${SITE.url}/sobre-nosotros/contacto/prensa`,
+			url: `${SITE.url}/sobre-nosotros/prensa`,
 			changeFrequency: 'monthly',
 			priority: 0.5,
 		},
+		...PUBLIC_GUIDES.map((guide) => ({
+			url: `${SITE.url}${guidePath(guide)}`,
+			lastModified: guide.updatedAt,
+			changeFrequency: 'yearly',
+			priority: 0.4,
+		})),
 	];
 
 	return [

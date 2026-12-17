@@ -76,6 +76,23 @@ strong {
 	color: var(--color-primary-ultra-light);
 }
 
+/* Imprimir / guardar como PDF (PrintButton): conserva el fondo negro y los colores aunque el
+   diálogo tenga desactivados los "gráficos de fondo"; si no, el texto blanco sale en papel blanco.
+   Lo que no va al papel se marca con la clase print:hidden. */
+@media print {
+	html {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		width: 1200px !important;
+		min-width: 1200px !important;
+		max-width: none !important;
+	}
+	@page {
+		margin: 0;
+		size: letter;
+	}
+}
+
 .no-scrollbar::-webkit-scrollbar {
 	display: none;
 }

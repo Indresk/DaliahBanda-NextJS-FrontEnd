@@ -1,8 +1,10 @@
 import Image from 'next/image';
 
-const LOGO_SRC =
+// Archivos oficiales (SVG en negro; la versión blanca es el mismo archivo invertido). También son
+// los que se descargan desde Prensa y el Manual de marca.
+export const LOGO_SRC =
 	'https://assets.daliahbanda.com/brand/logos/icon/logo-d-daliah-vector-v1.svg';
-const LOGO_COMPLETO_SRC =
+export const LOGO_COMPLETO_SRC =
 	'https://assets.daliahbanda.com/brand/logos/full/logo-daliah-vector.svg';
 
 export default function DaliahLogo({

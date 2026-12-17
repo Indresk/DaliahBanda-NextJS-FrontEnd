@@ -9,7 +9,7 @@ const proxy = auth((request, event) => {
 });
 
 export const config = {
-	matcher: ['/dashboard/:path*'],
+	matcher: ['/dashboard/:path*', '/sobre-nosotros/prensa/guia-web'],
 };
 
 export default proxy;

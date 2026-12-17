@@ -1,4 +1,6 @@
+import { redirect } from 'next/navigation';
 import { auth } from '@/back/config/auth';
+import { localPath } from '@/back/utils/publicUrl';
 import {
 	SignInButton,
 	SignOutButton,
@@ -6,15 +8,20 @@ import {
 
 export const metadata = { title: 'Iniciar sesión' };
 
-export default async function Login() {
+// `callbackUrl` lo pone el proxy al pedir una página protegida sin sesión (auth.middleware)
+export default async function Login({ searchParams }) {
 	const session = await auth();
+	const callbackUrl = localPath((await searchParams).callbackUrl, null);
+
+	// Con sesión y una página pendiente, se vuelve a ella (el proxy decide si tiene permiso)
+	if (session?.user && callbackUrl) redirect(callbackUrl);
 
 	if (!session?.user) {
 		return (
 			<div>
 				<h1>Login view</h1>
 				<h1>No has iniciado sesión</h1>
-				<SignInButton />
+				<SignInButton redirectTo={callbackUrl ?? undefined} />
 			</div>
 		);
 	}

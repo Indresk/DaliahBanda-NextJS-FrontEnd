@@ -6,7 +6,7 @@ export default function BackLink({ href }) {
 		<Link
 			href={href}
 			className='flex shrink-0 items-center gap-2 text-sm text-primary-light '>
-			<MSOIcon>arrow_back</MSOIcon>
+			<MSOIcon className='text-base'>arrow_back</MSOIcon>
 			<span className='hover:underline'>Volver</span>
 		</Link>
 	);
