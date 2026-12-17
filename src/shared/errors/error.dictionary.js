@@ -248,4 +248,12 @@ export const errorsDictionary = {
 		statusCode: 404,
 		message: 'No se encontró la imagen',
 	},
+	[ERROR_CODES.CONTACT_MESSAGE_NOT_FOUND]: {
+		statusCode: 404,
+		message: 'No se encontró el mensaje. Recarga la página',
+	},
+	[ERROR_CODES.CONTACT_RATE_LIMITED]: {
+		statusCode: 429,
+		message: 'Ya recibimos varios mensajes de este correo. Inténtalo de nuevo en una hora',
+	},
 };

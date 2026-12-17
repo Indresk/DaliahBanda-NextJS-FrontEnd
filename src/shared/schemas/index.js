@@ -8,3 +8,4 @@ export * from './music.schema.js';
 export * from './lineup.schema.js';
 export * from './article.schema.js';
 export * from './stream.schema.js';
+export * from './contact.schema.js';

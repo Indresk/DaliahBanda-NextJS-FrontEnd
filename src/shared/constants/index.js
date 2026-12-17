@@ -11,3 +11,4 @@ export * from './lineup.js';
 export * from './richText.js';
 export * from './articles.js';
 export * from './socials.js';
+export * from './contact.js';

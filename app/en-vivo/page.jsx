@@ -16,7 +16,8 @@ import {
 } from '@/shared/utils/dates.js';
 import LiveBillboard from './_components/LiveBillboard';
 import LivePlayer from './_components/LivePlayer';
-import PlatformLinks, { PlatformIcon } from './_components/PlatformLinks';
+import PlatformLinks from './_components/PlatformLinks';
+import PlatformIcon from '@/frontend/assets/icons/PlatformIcon';
 import ScrollToLive from './_components/ScrollToLive';
 import { MAIN_PLATFORM } from './_lib/live';
 import { dayDate, timeRange } from './_lib/schedule';

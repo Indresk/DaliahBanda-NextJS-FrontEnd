@@ -21,12 +21,17 @@ const variants = {
 	link: {
 		icon: 'link',
 		copy: 'Copiar enlace',
+		done: 'Enlace copiado',
 	},
 };
 
+// Icono + etiqueta de una acción de canción. Con la prop de confirmación activa, la etiqueta cambia
+// por el texto de confirmación de la variante ("Enlace copiado") en el mismo sitio, como el resto de
+// botones de copiar.
 export default function SongOptions({
 	lastChild = false,
 	variant = 'play',
+	done = false,
 	className = '',
 	...props
 }) {
@@ -41,13 +46,15 @@ export default function SongOptions({
 		.join(' ');
 
 	return (
-		<div className={classes} {...props}>
+		<span className={classes} {...props}>
 			<MSOIcon className='cursor-pointer group-hover:scale-110 transition-transform h-6 text-primary-light'>
 				{current.icon}
 			</MSOIcon>
-			<p className='tracking-tighter font-headline uppercase text-[12px]'>
-				{current.copy}
-			</p>
-		</div>
+			<span
+				aria-live={current.done ? 'polite' : undefined}
+				className='tracking-tighter font-headline uppercase text-[12px]'>
+				{done && current.done ? current.done : current.copy}
+			</span>
+		</span>
 	);
 }

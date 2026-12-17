@@ -4,7 +4,8 @@ import Heading from '@/frontend/components/ui/Heading';
 import Tag from '@/frontend/components/ui/Tag';
 import { MAIN_PLATFORM } from '../_lib/live';
 import { longDate, shortDate, timeRange } from '../_lib/schedule';
-import PlatformLinks, { PlatformIcon } from './PlatformLinks';
+import PlatformLinks from './PlatformLinks';
+import PlatformIcon from '@/frontend/assets/icons/PlatformIcon';
 
 // Cartelera: estado, título de la página y el próximo ensayo en grande (fondo magenta)
 //  start, end  inicio y fin del próximo ensayo (Date)

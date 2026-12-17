@@ -7,7 +7,8 @@ import Tag from '@/frontend/components/ui/Tag';
 import { SITE } from '@/frontend/seo/site';
 import { LAST_LIVE_COVER, MAIN_PLATFORM, REPLAYS_URL } from '../_lib/live';
 import { dayDate } from '../_lib/schedule';
-import PlatformLinks, { PlatformIcon } from './PlatformLinks';
+import PlatformLinks from './PlatformLinks';
+import PlatformIcon from '@/frontend/assets/icons/PlatformIcon';
 
 // En vivo: el reproductor de Kick. Sin transmisión: un panel en su lugar con los enlaces para
 // seguir el canal y, si hay datos, la tarjeta del último directo (lleva a las repeticiones).

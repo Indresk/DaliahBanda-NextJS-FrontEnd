@@ -220,6 +220,18 @@ Sección pública `/manifiestos` (landing y listado paginado), `/manifiestos/pag
   `/discografia`. Su caché (`streamSetlist.cache.js`) tiene su etiqueta y depende de la de música (`dependsOn` de
   `createTaggedCache`): cambiar un título o despublicar una canción también la refresca.
 
+## Contacto
+
+- `/sobre-nosotros/contacto`: un solo correo para todo (`SITE.email`), redes con icono (`_lib/contact.js`,
+  `assets/icons/PlatformIcon`) y enlace al press kit. El formulario (`ContactForm`, campos con `Field`/`controlClass`)
+  **no envía correos**: guarda el mensaje en `contact-messages` (motivo y estado con `CHECK`; constantes en
+  `shared/constants/contact.js`).
+- **Anti-spam**: campo trampa `website` (si llega lleno se responde éxito sin guardar) y límite de
+  `CONTACT.RATE_LIMIT` mensajes por correo por hora, contado en la base de datos (`CONTACT_RATE_LIMITED`, 429).
+- **Dashboard > Mensajes** (admin y member): bandeja (nuevos y leídos) y archivados, filtro por motivo
+  (`?bandeja=archived&motivo=press`). Por mensaje: responder (abre `mailto:` y lo marca leído), leído/no leído,
+  archivar y eliminar. El Resumen muestra los sin leer.
+
 ## Texto enriquecido
 
 `src/frontend/components/inputs/TextEditor/` (SunEditor): `TextEditorLoader` (carga diferida, solo en el navegador),

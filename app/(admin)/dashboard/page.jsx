@@ -11,7 +11,7 @@ export const metadata = { title: 'Resumen' };
 
 export default async function Dashboard() {
 	const user = await requirePageRole(DASHBOARD_ROLES);
-	const { stream, kick, community } = await DashboardService.getOverview(user.role);
+	const { stream, kick, unreadMessages, community } = await DashboardService.getOverview(user.role);
 
 	return (
 		<>
@@ -36,6 +36,17 @@ export default async function Dashboard() {
 						href='/dashboard/stream'
 						className='mt-4 inline-block text-sm underline'>
 						Ver detalle
+					</Link>
+				</Card>
+
+				<Card title='Mensajes de contacto'>
+					<Tag tone={unreadMessages ? 'live' : 'neutral'}>
+						{unreadMessages === 1 ? '1 sin leer' : `${unreadMessages} sin leer`}
+					</Tag>
+					<Link
+						href='/dashboard/messages'
+						className='mt-4 block text-sm underline'>
+						Ver mensajes
 					</Link>
 				</Card>
 

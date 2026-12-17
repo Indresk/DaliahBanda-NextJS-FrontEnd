@@ -33,6 +33,7 @@ import {
 } from './_lib/press';
 import PrintButton from '@/frontend/components/buttons/PrintButton';
 import { ArrowForward } from '@/frontend/assets/icons/Arrows';
+import LinkCard from '@/frontend/components/ui/LinkCard';
 
 export const metadata = buildMetadata(pressMeta);
 
@@ -334,26 +335,14 @@ export default async function Press() {
 				<ul className='grid gap-4 md:grid-cols-3'>
 					{GUIDES.map((guide) => (
 						<li key={guide.slug}>
-							<Link
+							<LinkCard
 								href={guidePath(guide)}
-								className='group flex h-full flex-col gap-3 bg-darkgray p-6 transition-colors hover:bg-primary'>
-								<span className='flex items-center justify-between gap-4'>
-									<Eyebrow onSurface className='group-hover:text-white'>
-										{`Guía ${guideNumber(guide)}`}
-									</Eyebrow>
-									{guide.internal && (
-										<LockIcon label className='group-hover:text-white' />
-									)}
-								</span>
-								<span className={`${ttl} text-2xl`}>{guideTitle(guide)}</span>
-								<span className='text-sm text-lightgray group-hover:text-white'>
-									{guide.description}
-								</span>
-								<span className='mt-auto font-headline font-bold uppercase text-primary-light group-hover:text-white flex items-center gap-2'>
-									Ver guía{' '}
-									<ArrowForward className='text-base' />
-								</span>
-							</Link>
+								eyebrow={`Guía ${guideNumber(guide)}`}
+								aside={guide.internal && <LockIcon label className='group-hover:text-white' />}
+								title={guideTitle(guide)}
+								description={guide.description}
+								cta='Ver guía'
+							/>
 						</li>
 					))}
 				</ul>

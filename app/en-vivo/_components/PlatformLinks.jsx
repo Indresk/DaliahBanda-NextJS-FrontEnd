@@ -1,18 +1,5 @@
-import SocialIcons from '@/frontend/assets/svg/Socials';
-import StreamingIcons from '@/frontend/assets/svg/AudioStreamingPlatforms';
+import PlatformIcon from '@/frontend/assets/icons/PlatformIcon';
 import { MIRROR_PLATFORMS } from '../_lib/live';
-
-const ICON_SETS = { social: SocialIcons, streaming: StreamingIcons };
-
-// Icono de una plataforma (decorativo: el nombre va al lado)
-export function PlatformIcon({ icon, className = 'size-4' }) {
-	const Icon = ICON_SETS[icon.set];
-	return (
-		<span aria-hidden='true' className={`inline-flex shrink-0 ${className}`}>
-			<Icon icon={icon.name} className='size-full' />
-		</span>
-	);
-}
 
 // "También en YouTube · Twitch · TikTok": el ensayo se transmite a la vez en todas.
 //  onPrimary  sobre fondo magenta (texto blanco)

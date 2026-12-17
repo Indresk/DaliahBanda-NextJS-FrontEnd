@@ -60,6 +60,8 @@ export const ERROR_CODES = {
 	MEMBER_ALREADY_EXISTS: 'member_already_exists',
 	MEMBER_LINK_NOT_FOUND: 'member_link_not_found',
 	MEMBER_IMAGE_NOT_FOUND: 'member_image_not_found',
+	CONTACT_MESSAGE_NOT_FOUND: 'contact_message_not_found',
+	CONTACT_RATE_LIMITED: 'contact_rate_limited',
 };
 
 Object.freeze(ERROR_CODES);

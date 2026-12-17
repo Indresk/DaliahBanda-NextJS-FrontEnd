@@ -18,6 +18,12 @@ export const DASHBOARD_SECTIONS = [
 		roles: [ADMIN, MEMBER],
 	},
 	{
+		href: '/dashboard/messages',
+		label: 'Mensajes',
+		icon: 'inbox',
+		roles: [ADMIN, MEMBER],
+	},
+	{
 		href: '/dashboard/emails',
 		label: 'Correos permitidos',
 		icon: 'admin_panel_settings',
