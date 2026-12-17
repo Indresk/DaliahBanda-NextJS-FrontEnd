@@ -13,7 +13,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 		}),
 	],
 	trustHost: true,
-	pages: { error: '/login' },
+	// Los errores de ingreso (AccessDenied, OAuthCallbackError…) vuelven a /login con ?error=
+	pages: { signIn: '/login', error: '/login' },
 	callbacks: {
 		signIn: callbacks.signIn,
 		jwt: callbacks.jwt,

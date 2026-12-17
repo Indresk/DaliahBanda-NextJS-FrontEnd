@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import MSOIcon from '@/frontend/assets/icons/MSOIcon';
+import { ArrowBack, ArrowRightAlt } from '@/frontend/assets/icons/Arrows';
 import { articlePath } from '@/shared/utils/articles';
 
 const linkClass =
@@ -14,7 +14,7 @@ export default function ArticleNav({ previous, next }) {
 			{previous ? (
 				<Link href={articlePath(previous.slug)} rel='prev' className={linkClass}>
 					<span className='flex items-center gap-1 font-headline text-xs uppercase text-lightgray'>
-						<MSOIcon className='text-base'>arrow_back</MSOIcon>
+						<ArrowBack className='text-base' />
 						Anterior
 					</span>
 					<span className='font-headline font-bold uppercase leading-tight tracking-tighter'>{previous.title}</span>
@@ -26,7 +26,7 @@ export default function ArticleNav({ previous, next }) {
 				<Link href={articlePath(next.slug)} rel='next' className={`${linkClass} sm:items-end sm:text-right`}>
 					<span className='flex items-center gap-1 font-headline text-xs uppercase text-lightgray'>
 						Siguiente
-						<MSOIcon className='text-base'>arrow_right_alt</MSOIcon>
+						<ArrowRightAlt className='text-base' />
 					</span>
 					<span className='font-headline font-bold uppercase leading-tight tracking-tighter'>{next.title}</span>
 				</Link>

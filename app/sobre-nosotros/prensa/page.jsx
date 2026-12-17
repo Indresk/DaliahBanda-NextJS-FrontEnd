@@ -15,7 +15,6 @@ import { ALBUM_TYPE_LABELS } from '@/shared/constants';
 import { songPath, songReleaseDate } from '@/shared/utils/music';
 import { aboutCrumbs } from '../_lib/breadcrumbs';
 import LockIcon from '@/frontend/assets/icons/LockIcon';
-import MSOIcon from '@/frontend/assets/icons/MSOIcon';
 import {
 	GUIDES,
 	getGuide,
@@ -33,6 +32,7 @@ import {
 	SHORT_BIO,
 } from './_lib/press';
 import PrintButton from '@/frontend/components/buttons/PrintButton';
+import { ArrowForward } from '@/frontend/assets/icons/Arrows';
 
 export const metadata = buildMetadata(pressMeta);
 
@@ -286,7 +286,7 @@ export default async function Press() {
 									<span className='absolute inset-0 flex items-end bg-linear-to-t from-black/80 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100'>
 										<span className='font-headline text-sm font-bold uppercase tracking-tighter text-white flex items-center gap-2'>
 											Ver en la galería
-											<MSOIcon className='text-base'>arrow_forward</MSOIcon>
+											<ArrowForward className='text-base' />
 										</span>
 									</span>
 								</div>
@@ -351,7 +351,7 @@ export default async function Press() {
 								</span>
 								<span className='mt-auto font-headline font-bold uppercase text-primary-light group-hover:text-white flex items-center gap-2'>
 									Ver guía{' '}
-									<MSOIcon className='text-base'>arrow_forward</MSOIcon>
+									<ArrowForward className='text-base' />
 								</span>
 							</Link>
 						</li>

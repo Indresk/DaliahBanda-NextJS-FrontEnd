@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import LockIcon from '@/frontend/assets/icons/LockIcon';
 import { GUIDES, guidePath, guideTitle } from '../../_lib/guides';
-import MSOIcon from '@/frontend/assets/icons/MSOIcon';
+import { ArrowForward } from '@/frontend/assets/icons/Arrows';
 
 // Índice lateral de una guía (anclas a sus secciones) y enlaces a las otras guías. En escritorio
 // queda fijo al hacer scroll.
@@ -39,7 +39,7 @@ export default function GuideAside({ guide, sections }) {
 						href={guidePath(item)}
 						className='text-sm hover:text-primary-light flex items-center gap-2'>
 						{guideTitle(item)}
-						<MSOIcon className='text-base'>arrow_forward</MSOIcon>
+						<ArrowForward className='text-base' />
 						{item.internal && <LockIcon />}
 					</Link>
 				))}

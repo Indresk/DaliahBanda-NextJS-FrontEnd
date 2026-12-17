@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useFormStatus } from 'react-dom';
 import { twMerge } from 'tailwind-merge';
-import MSOIcon from '@/frontend/assets/icons/MSOIcon';
+import { ArrowRightAlt } from '@/frontend/assets/icons/Arrows';
 
 // `button` = colores en reposo; `fill` = la capa que se desliza desde la izquierda al pasar el cursor
 const variants = {
@@ -93,9 +93,7 @@ export default function Button({
 			<span className='relative z-10 flex items-center gap-4'>
 				{children}
 				{rightArrow && (
-					<MSOIcon className='group-hover:translate-x-5'>
-						arrow_right_alt
-					</MSOIcon>
+					<ArrowRightAlt className='group-hover:translate-x-5' />
 				)}
 			</span>
 		</>

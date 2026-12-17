@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import LockIcon from '@/frontend/assets/icons/LockIcon';
 import { guidePath, guideTitle, nextGuide } from '../../_lib/guides';
-import MSOIcon from '@/frontend/assets/icons/MSOIcon';
+import { ArrowBack, ArrowForward } from '@/frontend/assets/icons/Arrows';
 
 const ttl =
 	'font-headline text-2xl font-bold uppercase tracking-tighter flex items-center gap-2';
@@ -20,7 +20,7 @@ export default function GuideFooterNav({ guide }) {
 				className='flex flex-col gap-2 bg-darkgray p-6 hover:text-primary-light'>
 				<Eyebrow onSurface>Volver</Eyebrow>
 				<span className={ttl}>
-					<MSOIcon>arrow_back</MSOIcon>Prensa
+					<ArrowBack />Prensa
 				</span>
 			</Link>
 			<Link
@@ -32,7 +32,7 @@ export default function GuideFooterNav({ guide }) {
 				</span>
 				<span className={ttl}>
 					{guideTitle(next)}
-					<MSOIcon>arrow_forward</MSOIcon>
+					<ArrowForward />
 				</span>
 			</Link>
 		</nav>
