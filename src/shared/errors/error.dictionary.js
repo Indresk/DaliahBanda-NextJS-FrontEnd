@@ -184,6 +184,10 @@ export const errorsDictionary = {
 		statusCode: 404,
 		message: 'No se encontró la entrada de la formación',
 	},
+	[ERROR_CODES.SETLIST_ITEM_NOT_FOUND]: {
+		statusCode: 404,
+		message: 'Una de las canciones o álbumes del repertorio ya no existe. Recarga la página',
+	},
 	[ERROR_CODES.ALBUM_NOT_FOUND]: {
 		statusCode: 404,
 		message: 'No se encontró el álbum',

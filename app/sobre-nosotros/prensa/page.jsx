@@ -2,7 +2,7 @@ import Image from '@/frontend/components/ui/FadeImage';
 import Link from 'next/link';
 import { getActiveMembers } from '@/backend/services/members.cache';
 import { getFeaturedSong } from '@/backend/services/music.cache';
-import CopyTextButton from '@/frontend/components/buttons/CopyTextButton';
+import ShareButton from '@/frontend/components/buttons/ShareButton';
 import Button from '@/frontend/components/buttons/GeneralButton';
 import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import Heading, { Highlight } from '@/frontend/components/ui/Heading';
@@ -157,7 +157,7 @@ export default async function Press() {
 						<Eyebrow onSurface>Versión corta</Eyebrow>
 						<p>{SHORT_BIO}</p>
 						<div className='mt-auto print:hidden'>
-							<CopyTextButton text={SHORT_BIO} />
+							<ShareButton action='text' value={SHORT_BIO} />
 						</div>
 					</article>
 					<article className='flex flex-col gap-4 bg-darkgray p-6'>
@@ -166,7 +166,7 @@ export default async function Press() {
 							<p key={paragraph}>{paragraph}</p>
 						))}
 						<div className='mt-auto print:hidden'>
-							<CopyTextButton text={LONG_BIO.join('\n\n')} />
+							<ShareButton action='text' value={LONG_BIO.join('\n\n')} />
 						</div>
 					</article>
 				</div>

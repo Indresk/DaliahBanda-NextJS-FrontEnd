@@ -30,15 +30,18 @@ class StreamStatusService {
 		});
 	}
 
-	// Solo lo necesario para pintar el sitio público (sin ids ni fechas internas)
+	// Solo lo necesario para pintar el sitio público (sin ids ni fechas internas). Sin transmisión,
+	// `lastStream` es el último directo terminado (título y fin) para la tarjeta "Último live".
 	static async getPublicStatus() {
 		const row = await StreamStatusRepository.get();
 		const isLive = isLiveNow(row);
+		const hasEnded = !isLive && row?.endedAt;
 
 		return {
 			isLive,
 			title: isLive ? (row.title ?? null) : null,
 			startedAt: isLive ? toIso(row.startedAt) : null,
+			lastStream: hasEnded ? { title: row.title ?? null, endedAt: toIso(row.endedAt) } : null,
 		};
 	}
 

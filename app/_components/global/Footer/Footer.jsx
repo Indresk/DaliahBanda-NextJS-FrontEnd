@@ -49,7 +49,13 @@ export default function Footer() {
 					2018 - Daliah Banda
 				</p>
 				<div className='flex gap-4 text-primary-light flex-wrap items-center'>
-					<ShareButton />
+					<ShareButton
+						action='share'
+						showLabel={false}
+						variant='ghost'
+						size='noPadding'
+						className='h-6 text-primary-light hover:scale-110 hover:text-primary-light'
+					/>
 					<a
 						href='mailto:daliahbanda@gmail.com'
 						className='h-6'

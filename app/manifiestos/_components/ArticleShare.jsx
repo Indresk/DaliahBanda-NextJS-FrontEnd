@@ -1,9 +1,9 @@
 import Button from '@/frontend/components/buttons/GeneralButton';
-import CopyLinkButton from '@/frontend/components/buttons/CopyLinkButton';
+import ShareButton from '@/frontend/components/buttons/ShareButton';
 import Heading from '@/frontend/components/ui/Heading';
 
 // Panel para compartir el artículo en redes sociales, más copiar el enlace
-export default function ShareButtons({ url, title }) {
+export default function ArticleShare({ url, title }) {
 	const encodedUrl = encodeURIComponent(url);
 	const encodedTitle = encodeURIComponent(title);
 	const networks = [
@@ -45,7 +45,7 @@ export default function ShareButtons({ url, title }) {
 					</li>
 				))}
 				<li>
-					<CopyLinkButton url={url} />
+					<ShareButton action='link' value={url} />
 				</li>
 			</ul>
 		</section>

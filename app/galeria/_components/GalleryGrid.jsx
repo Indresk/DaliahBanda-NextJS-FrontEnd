@@ -5,7 +5,7 @@ import Image from '@/frontend/components/ui/FadeImage';
 import Button from '@/frontend/components/buttons/GeneralButton';
 import { loadMoreGalleryImages } from '@/back/actions/galleryPublic.actions';
 import { isOptimizedImageUrl } from '@/shared/utils/images';
-import CopyLinkButton from '@/frontend/components/buttons/CopyLinkButton';
+import ShareButton from '@/frontend/components/buttons/ShareButton';
 
 const EAGER_COUNT = 12;
 
@@ -56,10 +56,11 @@ export default function GalleryGrid({ initialItems, initialCursor, filters }) {
 							sizes='(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw'
 							className='h-auto w-full'
 						/>
-						<CopyLinkButton
-							url={image.url}
+						<ShareButton
+							action='link'
+							value={image.url}
 							label='Copiar enlace de la foto'
-							copiedLabel='Copiado'
+							doneLabel='Copiado'
 							showLabel={false}
 							variant='primary'
 							size='md'

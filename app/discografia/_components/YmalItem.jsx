@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Heading from '@/frontend/components/ui/Heading';
 import Eyebrow from '@/frontend/components/ui/Eyebrow';
-import { useCopyLink } from '@/frontend/hooks/useCopyLink';
+import { useClipboard } from '@/frontend/hooks/useClipboard';
 import SongOptions from '@/frontend/components/buttons/SongOptions';
 import PlayButton from '../../_components/global/AudioPlayer/PlayButton';
 
@@ -12,7 +12,7 @@ import PlayButton from '../../_components/global/AudioPlayer/PlayButton';
 // "Escuchar" reproduce la canción si tiene audio; si no, lleva a su página. "Copiar enlace" copia la
 // dirección de la obra. Va siempre sobre una superficie darkgray.
 export default function YmalItem({ item }) {
-	const { copied, copy } = useCopyLink();
+	const { copied, copy } = useClipboard();
 
 	return (
 		<article className='flex flex-col border-lightgray border-b justify-between pb-2 gap-2 w-fit h-full'>

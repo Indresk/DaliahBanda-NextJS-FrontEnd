@@ -7,6 +7,7 @@ import {
 	emptyToNull,
 	httpsUrlSchema,
 	idSchema,
+	jsonField,
 	optionalText,
 	slugSchema,
 } from './common.schema';
@@ -49,16 +50,7 @@ const authorSchema = z
 	});
 
 // El formulario envía los autores como JSON en un campo oculto
-const authorsSchema = z.preprocess(
-	(value) => {
-		if (typeof value !== 'string') return value;
-		if (!value.trim()) return [];
-		try {
-			return JSON.parse(value);
-		} catch {
-			return null;
-		}
-	},
+const authorsSchema = jsonField(
 	z.array(authorSchema, { error: 'Autores inválidos.' }).max(ARTICLES.MAX_AUTHORS, { error: `Máximo ${ARTICLES.MAX_AUTHORS} autores.` }),
 );
 

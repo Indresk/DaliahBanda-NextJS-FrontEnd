@@ -1,50 +1,82 @@
 'use client';
 
 import MSOIcon from '@/frontend/assets/icons/MSOIcon';
-import { useCopyLink } from '@/frontend/hooks/useCopyLink';
+import { absoluteUrl, useClipboard } from '@/frontend/hooks/useClipboard';
 import Button from './GeneralButton';
 
-// Abre el panel de compartir del dispositivo (navigator.share). Si el navegador no lo tiene, copia
-// el enlace y lo confirma. Sin `url` comparte la página actual. Para solo copiar: CopyLinkButton.
-export default function ShareButton({ url, title, text, label = 'Compartir', className }) {
-	const { copied, copy } = useCopyLink();
+// Cada acción: su icono, sus textos por defecto y qué hace con `value`. Los iconos viven aquí
+// (archivo con MSOIcon) para que `pnpm fonts:icons` los detecte.
+const ACTIONS = {
+	// Copia un enlace; una ruta interna se completa con el dominio
+	link: { icon: 'link', label: 'Copiar enlace', doneLabel: 'Enlace copiado' },
+	// Copia un texto tal cual (biografías, descripciones para medios)
+	text: { icon: 'content_copy', label: 'Copiar texto', doneLabel: 'Texto copiado' },
+	// Abre el panel de compartir del dispositivo; si no existe, copia el enlace
+	share: { icon: 'share', label: 'Compartir', doneLabel: 'Enlace copiado' },
+};
 
-	async function handleShare() {
-		const target = url ?? window.location.href;
-		if (navigator.share) {
-			try {
-				await navigator.share({
-					title: title ?? document.title,
-					text:
-						text ??
-						document.querySelector('meta[name="description"]')?.getAttribute('content') ??
-						undefined,
-					url: target.startsWith('/') ? `${window.location.origin}${target}` : target,
-				});
-				return;
-			} catch (error) {
-				// El usuario cerró el panel: no se copia nada
-				if (error?.name === 'AbortError') return;
-			}
-		}
-		await copy(target);
+// Panel nativo de compartir. Devuelve false si no está disponible o falló (entonces se copia);
+// true si se compartió o la persona cerró el panel (no se copia nada).
+async function nativeShare({ url, title, description }) {
+	if (!navigator.share) return false;
+	try {
+		await navigator.share({
+			title: title ?? document.title,
+			text:
+				description ??
+				document.querySelector('meta[name="description"]')?.getAttribute('content') ??
+				undefined,
+			url: absoluteUrl(url),
+		});
+		return true;
+	} catch (error) {
+		return error?.name === 'AbortError';
+	}
+}
+
+// Botón de una sola acción (copiar enlace, copiar texto o compartir) que confirma dentro del propio
+// botón ("Enlace copiado") y lo anuncia a lectores de pantalla.
+//  action               'link' | 'text' | 'share'
+//  value                link/share: URL o ruta interna (sin valor = la página actual) · text: el texto
+//  label, doneLabel     sustituyen los textos por defecto de la acción
+//  showLabel=false      solo el icono (el texto queda como aria-label)
+//  title, description   share: datos del panel (por defecto el título y la meta descripción)
+//  ...props             pasan al Button (variant, size, fullWidth, className…)
+export default function ShareButton({
+	action,
+	value,
+	label,
+	doneLabel,
+	showLabel = true,
+	title,
+	description,
+	variant = 'outline',
+	size = 'xs',
+	...props
+}) {
+	const config = ACTIONS[action];
+	const { copied, copy, copyText } = useClipboard();
+	const buttonLabel = label ?? config.label;
+	const text = copied ? (doneLabel ?? config.doneLabel) : showLabel ? buttonLabel : null;
+
+	async function handleClick() {
+		if (action === 'text') return copyText(value);
+		if (action === 'share' && (await nativeShare({ url: value, title, description }))) return;
+		return copy(value);
 	}
 
 	return (
-		<span className='relative inline-flex'>
-			<Button
-				variant='ghost'
-				size='noPadding'
-				aria-label={label}
-				onClick={handleShare}
-				className={className ?? 'h-6 text-primary-light hover:scale-110 hover:text-primary-light'}>
-				<MSOIcon>share</MSOIcon>
-			</Button>
-			<span
-				role='status'
-				className='absolute bottom-full left-1/2 mb-1 -translate-x-1/2 whitespace-nowrap text-xs text-primary-light'>
-				{copied ? 'Enlace copiado' : ''}
+		<Button
+			type='button'
+			variant={variant}
+			size={size}
+			aria-label={showLabel ? undefined : buttonLabel}
+			onClick={handleClick}
+			{...props}>
+			<MSOIcon className={text ? '-my-1 text-base leading-none' : undefined}>{config.icon}</MSOIcon>
+			<span aria-live='polite' className={text ? undefined : 'sr-only'}>
+				{text}
 			</span>
-		</span>
+		</Button>
 	);
 }

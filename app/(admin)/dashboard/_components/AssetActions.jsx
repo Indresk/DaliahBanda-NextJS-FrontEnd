@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { useCopyLink } from '@/frontend/hooks/useCopyLink';
+import { useClipboard } from '@/frontend/hooks/useClipboard';
 import { deleteAsset } from '@/back/actions/assets.actions';
 import MSOIcon from '@/frontend/assets/icons/MSOIcon';
 
 export default function AssetActions({ assetKey, url, name }) {
-	const { copied, copy } = useCopyLink();
+	const { copied, copy } = useClipboard();
 	const [error, setError] = useState(null);
 	const [pending, startTransition] = useTransition();
 

@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import CopyLinkButton from '@/frontend/components/buttons/CopyLinkButton';
+import ShareButton from '@/frontend/components/buttons/ShareButton';
 import PrintButton from '@/frontend/components/buttons/PrintButton';
 import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import Heading, { Highlight } from '@/frontend/components/ui/Heading';
@@ -67,7 +67,7 @@ export default async function GuidePage({ params }) {
 				<p className='max-w-3xl text-lg'>{guide.lead}</p>
 				<div className='flex flex-wrap items-center gap-3 print:hidden'>
 					<PrintButton />
-					<CopyLinkButton url={guidePath(guide)} />
+					<ShareButton action='link' value={guidePath(guide)} />
 				</div>
 			</header>
 

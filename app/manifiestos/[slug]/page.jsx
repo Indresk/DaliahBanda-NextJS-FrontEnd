@@ -18,7 +18,7 @@ import ArticleByline from '../_components/ArticleByline';
 import ArticleMasthead from '../_components/ArticleMasthead';
 import ArticleNav from '../_components/ArticleNav';
 import RelatedArticles from '../_components/RelatedArticles';
-import ShareButtons from '../_components/ShareButtons';
+import ArticleShare from '../_components/ArticleShare';
 import TagList from '../_components/TagList';
 
 export async function generateMetadata({ params }) {
@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }) {
 
 					<div className='rich-text' dangerouslySetInnerHTML={{ __html: toEditorHtml(article.content) }} />
 
-					<ShareButtons url={`${SITE.url}${articlePath(article.slug)}`} title={article.title} />
+					<ArticleShare url={`${SITE.url}${articlePath(article.slug)}`} title={article.title} />
 					<ArticleNav previous={previous} next={next} />
 				</div>
 

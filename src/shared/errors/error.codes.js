@@ -44,6 +44,7 @@ export const ERROR_CODES = {
 	ARTICLE_ALREADY_EXISTS: 'article_already_exists',
 	ARTICLE_CONTENT_REQUIRED: 'article_content_required',
 	LINEUP_ENTRY_NOT_FOUND: 'lineup_entry_not_found',
+	SETLIST_ITEM_NOT_FOUND: 'setlist_item_not_found',
 	ALBUM_NOT_FOUND: 'album_not_found',
 	ALBUM_ALREADY_EXISTS: 'album_already_exists',
 	ALBUM_IN_USE: 'album_in_use',

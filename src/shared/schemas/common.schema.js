@@ -76,3 +76,16 @@ export const monthSchema = emptyToNull(
 		.max(12, { error: 'Mes inválido.' })
 		.nullish(),
 ).transform((value) => value ?? null);
+
+// Lista que un formulario envía como JSON en un campo oculto ("" = lista vacía). Un JSON roto
+// llega como null y falla con el mensaje del schema de la lista.
+export const jsonField = (schema) =>
+	z.preprocess((value) => {
+		if (typeof value !== 'string') return value;
+		if (!value.trim()) return [];
+		try {
+			return JSON.parse(value);
+		} catch {
+			return null;
+		}
+	}, schema);

@@ -17,7 +17,7 @@ const variants = {
 		icon: 'lyrics',
 		copy: 'Letra y acordes',
 	},
-	// Solo copia el enlace (el panel de compartir del dispositivo es ShareButton)
+	// Solo copia el enlace (el panel de compartir del dispositivo es ShareButton action='share')
 	link: {
 		icon: 'link',
 		copy: 'Copiar enlace',

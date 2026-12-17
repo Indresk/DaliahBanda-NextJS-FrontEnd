@@ -52,6 +52,28 @@ class AlbumsRepository extends baseRepository(Album, {
 	}
 
 
+	// Dashboard: catálogo para elegir álbumes o canciones (repertorio en vivo). Las pistas van
+	// en una consulta aparte (`separate`) y solo con título y estado.
+	static async findCatalog() {
+		const albums = await Album.findAll({
+			attributes: ['id', 'title', 'type', 'active'],
+			include: [
+				{
+					model: Song,
+					as: 'songs',
+					separate: true,
+					attributes: ['id', 'albumId', 'title', 'active'],
+					order: [
+						['trackNumber', 'ASC'],
+						['id', 'ASC'],
+					],
+				},
+			],
+			order: NEWEST_FIRST,
+		});
+		return albums.map((album) => album.toJSON());
+	}
+
 	static async findByIdWithLinks(id) {
 		const album = await Album.findByPk(id, {
 			include: [{ model: AlbumLink, as: 'links', separate: true, order: BY_DISPLAY_ORDER }],

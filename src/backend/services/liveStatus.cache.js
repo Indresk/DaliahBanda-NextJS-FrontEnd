@@ -10,7 +10,7 @@ import StreamStatusService from './streamStatus.service';
 const cache = createTaggedCache({ tag: STREAM.STATUS_TAG, revalidate: STREAM.CACHE_FALLBACK_SECONDS });
 const getCachedLiveStatus = cache.wrap(async () => StreamStatusService.getPublicStatus(), ['live-status']);
 
-const OFFLINE = { isLive: false, title: null, startedAt: null };
+const OFFLINE = { isLive: false, title: null, startedAt: null, lastStream: null };
 
 // Si la base de datos falla, el sitio público sigue funcionando como "sin transmisión".
 // El error se captura fuera de la caché para que ese valor por defecto no se cachee.

@@ -194,12 +194,31 @@ Sección pública `/manifiestos` (landing y listado paginado), `/manifiestos/pag
 - **PDF de una página** = `buttons/PrintButton` (`window.print()`). Lo que no debe salir en el
   papel lleva `print:hidden` (ya lo llevan header, footer, migas, reproductor y el propio botón), y
   `globals.css` mantiene los colores al imprimir.
-- Copiar al portapapeles: `buttons/CopyLinkButton` (enlace; completa rutas internas con el dominio) y
-  `buttons/CopyTextButton` (texto tal cual), ambos sobre `useCopyLink` (`copy` / `copyText`).
+- Copiar y compartir: un solo botón, `buttons/ShareButton` con `action` = `link` (copia un enlace; completa
+  rutas internas con el dominio), `text` (copia un texto tal cual) o `share` (panel nativo; si no existe, copia el
+  enlace). Todas confirman dentro del propio botón ("Enlace copiado", con `aria-live`) y comparten valores por
+  defecto (outline · xs · con texto); quien quiera solo el icono pasa `showLabel={false}` y su estilo. Se apoya
+  en `hooks/useClipboard` (`copy` / `copyText` / `absoluteUrl`). Una acción nueva se añade a `ACTIONS`.
 - **Migas de pan** con rutas paralelas: `app/discografia/@breadcrumb` y `app/sobre-nosotros/@breadcrumb`
   pintan `ui/Breadcrumb` en el servidor con los títulos reales. La lógica de las migas está en
   `_lib/breadcrumbs.js` de cada sección y la reutiliza el JSON-LD (`BreadcrumbList`). Una ruta
   nueva bajo esas secciones necesita su carpeta en `@breadcrumb` (si no, no muestra migas).
+
+## En vivo
+
+- `/en-vivo` (cartelera): estado, próximo ensayo (domingos 2:00–4:00 p. m., `shared/utils/dates.js`; los formatos
+  de fecha de la página están en `app/en-vivo/_lib/schedule.js`), reproductor, repertorio, qué esperar, la banda y
+  apoyo. Se regenera cada hora (`revalidate`) para que avance la fecha, y antes si cambia el estado o el repertorio.
+- **Plataformas**: el ensayo sale a la vez en Kick, YouTube, Twitch y TikTok. Kick es la principal: de ahí vienen el
+  reproductor y el estado (webhook). Las demás salen en "También en" (`_lib/live.js`, enlaces de `SITE.social`).
+- **Sin transmisión**: un panel reemplaza al reproductor y, si hay un directo terminado, se muestra la tarjeta "Último
+  live" (`lastStream` de `getPublicStatus`: título y fin del último directo de Kick) con portada fija y enlace a los
+  directos guardados en YouTube (`/streams`).
+- **Repertorio** (`stream-setlist`, una fila con el texto, y `stream-setlist-items`, canción **o** álbum en orden,
+  `CHECK` de exactamente uno, `ON DELETE CASCADE`): se edita en Dashboard > Transmisión > Repertorio (admin y member)
+  y se guarda entero en una transacción. En el sitio solo aparece lo publicado, enlazado a su página en
+  `/discografia`. Su caché (`streamSetlist.cache.js`) tiene su etiqueta y depende de la de música (`dependsOn` de
+  `createTaggedCache`): cambiar un título o despublicar una canción también la refresca.
 
 ## Texto enriquecido
 

@@ -33,6 +33,7 @@ export const SITE = Object.freeze({
 		youtube: 'https://www.youtube.com/@daliahbanda',
 		soundcloud: 'https://soundcloud.com/daliah-banda',
 		kick: 'https://kick.com/daliahbanda',
+		twitch: 'https://www.twitch.tv/daliahbanda',
 	}),
 	kickPlayerUrl: 'https://player.kick.com/daliahbanda',
 });

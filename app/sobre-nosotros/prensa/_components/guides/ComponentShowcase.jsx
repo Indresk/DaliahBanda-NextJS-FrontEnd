@@ -1,5 +1,5 @@
 import BigPlayButton from '@/frontend/assets/svg/BigPlayButton';
-import CopyLinkButton from '@/frontend/components/buttons/CopyLinkButton';
+import ShareButton from '@/frontend/components/buttons/ShareButton';
 import BreadcrumbTrail from '@/frontend/components/ui/BreadcrumbTrail';
 import Eyebrow from '@/frontend/components/ui/Eyebrow';
 import Heading, { Highlight } from '@/frontend/components/ui/Heading';
@@ -45,9 +45,9 @@ const SHOWCASE = [
 		),
 	},
 	{
-		name: 'CopyLinkButton · ShareButton',
-		rule: 'Copiar enlace o menú del dispositivo; no ambos en el mismo bloque.',
-		demo: <CopyLinkButton url='/sobre-nosotros/prensa' />,
+		name: 'ShareButton',
+		rule: 'Copiar enlace, copiar texto o compartir (action). Compartir y copiar enlace no van juntos en el mismo bloque.',
+		demo: <ShareButton action='link' value='/sobre-nosotros/prensa' />,
 	},
 	{
 		name: 'PlayButton · BigPlayButton',
